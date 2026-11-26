@@ -1098,6 +1098,36 @@ img.note-img{
 .retrato{grid-column:1;grid-row:1/span 2;justify-self:start;width:92px;height:116px;margin:6px 16px 12px 0;padding:0;border-radius:50%;cursor:pointer;
   background:#d9c7a0 center/cover no-repeat;border:3px solid #b6924f;
   box-shadow:0 0 0 1px #6b4f2a,0 0 0 5px #efe2c4,0 0 0 6px #8c6b3f99,0 8px 16px #5a3c1440}
+/* ficha de personagem sem retrato: o lugar dele vira o botão "Adicionar retrato" */
+.retrato-vazio{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0 10px;
+  background:#efe2c4a6;border:2px dashed #8c6b3f99;box-shadow:none;color:#6b4f2a;text-align:center;
+  font:italic .8rem/1.15 var(--f-accent);transition:background .15s,border-color .15s,color .15s}
+.retrato-vazio .ic{width:24px;height:24px;opacity:.75}
+.retrato-vazio:hover,.retrato-vazio:focus-visible{background:#efe2c4;border-color:var(--bronze);color:#4d3722}
+/* janela do retrato: a imagem fica atrás de uma moldura oval e é arrastada, aumentada e girada */
+.modal.m-retrato{width:min(440px,100%)}
+.rt-palco{width:min(320px,100%);aspect-ratio:1;margin:4px auto 12px;border-radius:12px;overflow:hidden;background:#2a1c13;
+  box-shadow:inset 0 0 0 1px #00000059,0 0 0 1px #8c6b3f66}
+.rt-palco canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.rt-palco canvas:active{cursor:grabbing}
+.rt-palco canvas:focus-visible{outline:2px solid var(--bronze);outline-offset:-2px}
+.rt-linha{display:flex;align-items:center;gap:6px;margin:2px 0}
+.rt-linha>span{width:52px;flex:none;font:600 .64rem var(--f-disp);letter-spacing:.16em;text-transform:uppercase;color:var(--bronze)}
+.rt-linha input[type=range]{flex:1;min-width:0;accent-color:var(--bronze)}
+.rt-dica{margin:8px 0 0;text-align:center;font:italic .9rem/1.4 var(--f-accent);color:var(--ink-faint)}
+.m-retrato .m-actions .rt-outra{margin-right:auto}
+@media (max-width:900px){
+  /* no celular, o retrato é menor, ao lado do nome */
+  .retrato{width:62px;height:78px;margin:2px 12px 8px 0;border-width:2px;
+    box-shadow:0 0 0 1px #6b4f2a,0 0 0 3px #efe2c4,0 0 0 4px #8c6b3f99,0 4px 8px #5a3c1440}
+  .retrato-vazio{gap:2px;padding:0 4px;font-size:.66rem;box-shadow:none}
+  .retrato-vazio .ic{width:18px;height:18px}
+  /* os botões da moldura: "Outra imagem" e "Cancelar" lado a lado, e "Usar este retrato" embaixo, na largura toda */
+  .m-retrato .m-actions{flex-wrap:wrap}
+  .m-retrato .m-actions .btn{flex:1 1 0;justify-content:center}
+  .m-retrato .m-actions .rt-outra{margin-right:0}
+  .m-retrato .m-actions .btn-wax{flex-basis:100%}
+}
 .selo-titulo{grid-column:3;grid-row:1/span 2;justify-self:end;width:64px;height:64px;margin-left:12px;background:center/contain no-repeat;
   transform:rotate(-8deg);filter:drop-shadow(0 2px 2px #00000070)}
 .selo-titulo.batendo{animation:carimbo .6s cubic-bezier(.2,.9,.3,1.15) both}
@@ -1692,6 +1722,7 @@ try{if(localStorage.getItem('grimorio_visual')==='classico'){document.getElement
 <input type="file" id="fileImg" accept="image/*" hidden>
 <input type="file" id="fileMap" accept="image/*" hidden>
 <input type="file" id="fileImport" accept=".json,application/json" hidden>
+<input type="file" id="retratoArquivo" accept="image/*" hidden>
 <noscript><p style="color:#e9d9ba;padding:2rem;font-family:Georgia,serif">O Grimório precisa de JavaScript para funcionar.</p></noscript>
 <script>
 'use strict';
@@ -1750,6 +1781,10 @@ const I={
  pin:'<path d="M9.5 3.5h5L13.5 10l3.5 3v1.8H7V13l3.5-3ZM12 14.8V21"/>',
  tag:'<path d="M4 4h7.2L20 12.8 12.8 20 4 11.2Z"/><circle class="f" cx="8.6" cy="8.6" r="1.3"/>',
  plus:'<path d="M12 5.5v13M5.5 12h13"/>',
+ menos:'<path d="M5.5 12h13"/>',
+ girarE:'<path d="M4.5 5v4.5H9"/><path d="M5.4 14.5a7 7 0 1 0 1.6-7.2L4.5 9.5"/>',
+ girarD:'<path d="M19.5 5v4.5H15"/><path d="M18.6 14.5a7 7 0 1 1-1.6-7.2l2.5 2.2"/>',
+ recortar:'<path d="M7 3v12.5A1.5 1.5 0 0 0 8.5 17H21"/><path d="M3 7h12.5A1.5 1.5 0 0 1 17 8.5V21"/>',
  chevD:'<path d="m6.5 9.5 5.5 5.5 5.5-5.5"/>',
  dots:'<circle class="f" cx="5.5" cy="12" r="1.5"/><circle class="f" cx="12" cy="12" r="1.5"/><circle class="f" cx="18.5" cy="12" r="1.5"/>',
  x:'<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
@@ -2170,7 +2205,7 @@ const soToque=()=>matchMedia('(hover:none) and (pointer:coarse)').matches;
 
 const TYPE_META={
  text:{label:'Página',ic:'quill'},
- npc:{label:'NPC',ic:'person'},
+ npc:{label:'Personagem',ic:'person'},
  location:{label:'Local',ic:'tower'},
  mission:{label:'Missão',ic:'banner'},
  session:{label:'Sessão',ic:'book'},
@@ -2178,7 +2213,7 @@ const TYPE_META={
  entity:{label:'Referência',ic:'spark'},
 };
 const DEFAULT_CATS=[
- ['Caixa de entrada','quill','text','inbox'],['NPCs','person','npc'],['Locais','tower','location'],['Missões','banner','mission'],
+ ['Caixa de entrada','quill','text','inbox'],['Personagens','person','npc'],['Locais','tower','location'],['Missões','banner','mission'],
  ['Mapas','compass','map'],['Diário','quill','session'],['Segredos','key','text']
 ];
 const CAT_ICONS=['leaf','person','tower','banner','compass','gem','shield','spark','key','quill','book','star','tag','mapPin'];
@@ -2187,7 +2222,7 @@ const FIELD_DEFS={
  location:[['ltipo','Tipo','select',['Cidade','Vila','Masmorra','Taverna','Templo','Fortaleza','Ermo','Outro']],['regiao','Onde fica']],
  mission:[['recompensa','Recompensa'],['status','Status','select',['Em andamento','Concluída','Falhou','Abandonada']]],
  session:[['data','Data']],
- entity:[['etype','Tipo','select',['NPC','Local','Item','Organização','Monstro','Divindade','Evento','Outro']]],
+ entity:[['etype','Tipo','select',['Personagem','Local','Item','Organização','Monstro','Divindade','Evento','Outro']]],
 };
 const STATUS_CLS={'Em andamento':'st-and','Concluída':'st-ok','Falhou':'st-fail','Abandonada':'st-ab','Aliado':'st-ok','Hostil':'st-fail','Morto':'st-ab','Desaparecido':'st-ab'};
 const PIN_ICONS=['mapPin','tower','key','shield','star'];
@@ -2199,6 +2234,13 @@ const catById=id=>DB.categories.find(c=>c.id===id);
 const noteById=id=>DB.notes.find(n=>n.id===id);
 const notesInCat=cid=>DB.notes.filter(n=>n.cat===cid);
 
+// o capítulo "NPCs" passou a se chamar "Personagens" (cabe também o personagem de cada jogador).
+// A troca é feita uma vez em cada aparelho e nos backups importados; um nome escolhido depois não muda mais
+function trocarNPCsPorPersonagens(d){
+ let trocou=false;
+ d.categories.forEach(c=>{if(c.ntype==='npc'&&c.name==='NPCs'){c.name='Personagens';trocou=true}});
+ return trocou;
+}
 function seedCatsFor(d,nbId){
  const agora=Date.now();
  DEFAULT_CATS.forEach(dc=>{
@@ -2367,7 +2409,7 @@ function aoMudarTitulo(n,antes){
 }
 // tipos com ficha própria: mover uma página para um capítulo desses converte a página
 const TIPOS_COM_FICHA=['npc','location','mission','session'];
-// muda a página de capítulo; se o capítulo tem ficha (NPCs, Locais...), a página vira desse tipo sem perder o texto.
+// muda a página de capítulo; se o capítulo tem ficha (Personagens, Locais...), a página vira desse tipo sem perder o texto.
 // Mapas nunca mudam de tipo, e uma referência do Compêndio vira página comum nos outros capítulos.
 // ("silencioso": sem o aviso de conversão, quando várias páginas são movidas de uma vez)
 function moverParaCategoria(n,catId,silencioso){
@@ -2547,6 +2589,7 @@ function migrate(d){
   n.refs=Array.isArray(n.refs)?n.refs:[];
   n.aliases=Array.isArray(n.aliases)?n.aliases:[];
   if(!TYPE_META[n.type])n.type='text';
+  if(n.type==='entity'&&n.fields.etype==='NPC')n.fields.etype='Personagem';
   n.ac=n.ac||0;n.ua=n.ua||Date.now();n.ca=n.ca||n.ua;n.la=n.la||n.ua;
   n.pin=!!n.pin;n.html=n.html||'';n.title=n.title||'';
   if(typeof n.text!=='string')n.text='';
@@ -2684,25 +2727,25 @@ function helpHTML(){
   +'<h2>Referências — o coração do grimório</h2>'
   +'<p>Escreva <b>[[nome]]</b> no meio de uma frase e o nome vira referência assim que você fecha os colchetes: '+ref('asterion','Asterion')+'. Tocar nela abre um painel com a página desse nome e <i>todas</i> as notas onde ele aparece.</p>'
   +'<p>É isso que responde à pergunta mais comum na mesa: <i>"o mestre citou um nome, o que eu já sei sobre isso?"</i></p>'
-  +'<p>Um nome que ainda não tem página vira uma referência no <b>Compêndio</b>. Quando você cria a ficha com esse nome (um NPC, um local), as citações passam pra ela.</p>'
+  +'<p>Um nome que ainda não tem página vira uma referência no <b>Compêndio</b>. Quando você cria a ficha com esse nome (um personagem, um local), as citações passam pra ela.</p>'
   +'<p>Depois de seguir uma referência, o botão <b>voltar</b> no topo da página (ou <b>Alt + ←</b>) te traz de volta.</p>'
 
   +'<h2>Os três sistemas — e pra que serve cada um</h2>'
   +'<p>É a única coisa que vale a pena entender bem. Cada um responde a uma pergunta diferente:</p>'
-  +'<p><b>Capítulos</b> — <i>que tipo de coisa é isso?</i> Um NPC, um local, uma missão. Cada página fica em um capítulo só.</p>'
+  +'<p><b>Capítulos</b> — <i>que tipo de coisa é isso?</i> Um personagem, um local, uma missão. Cada página fica em um capítulo só.</p>'
   +'<p><b>Referências</b> — <i>quem é citado aqui?</i> Nomes próprios: pessoas, cidades, itens. Uma página cita quantos quiser.</p>'
   +'<p><b>Tags</b> — <i>que estado ou tema atravessa isso?</i> São adjetivos, não nomes: <b>#pista</b>, <b>#pendente</b>, <b>#perigo</b>, <b>#suspeito</b>. Servem pra cortar através dos capítulos.</p>'
   +'<p>Uma tag escrita no texto sai quando você apaga o <b>#</b> dela; as adicionadas no campo <b>+ tag</b> só saem pelo <b>×</b>.</p>'
   +'<p>Na dúvida: se é um <b>nome</b>, usa referência. Se é um <b>estado</b>, usa tag.</p>'
 
   +'<h2>Filtrar</h2>'
-  +'<p>Toque numa tag, num <b>status</b> ou num <b>tipo</b> e a lista ao lado reduz pro que combina — sem sair de onde você está. Toque em outro e os filtros se somam: dá pra pedir os NPCs que são ao mesmo tempo <b>#suspeito</b> e <b>Hostis</b>. Cada filtro sai pelo <b>×</b>.</p>'
+  +'<p>Toque numa tag, num <b>status</b> ou num <b>tipo</b> e a lista ao lado reduz pro que combina — sem sair de onde você está. Toque em outro e os filtros se somam: dá pra pedir os personagens que são ao mesmo tempo <b>#suspeito</b> e <b>Hostis</b>. Cada filtro sai pelo <b>×</b>.</p>'
   +'<p>A vista <b>Tags</b> mostra tudo que você já criou, por frequência — serve pra escolher de lá.</p>'
 
   +'<h2>Fichas</h2>'
-  +'<p>Os capítulos <b>NPCs</b>, <b>Locais</b> e <b>Missões</b> têm dois ou três campos no topo — só os que dá pra consultar num relance e servem pra filtrar. Todo o resto vai no corpo da página, em texto livre. Descrições, rumores, o que ele disse: é tudo texto, e a busca encontra do mesmo jeito.</p>'
+  +'<p>Os capítulos <b>Personagens</b>, <b>Locais</b> e <b>Missões</b> têm dois ou três campos no topo — só os que dá pra consultar num relance e servem pra filtrar. Todo o resto vai no corpo da página, em texto livre. Descrições, rumores, o que ele disse: é tudo texto, e a busca encontra do mesmo jeito.</p>'
   +'<p>Em <b>Também chamado de</b>, escreva outros nomes do personagem ou do lugar (a vírgula separa vários): a busca, o <b>[[ ]]</b> e o painel entendem todos eles.</p>'
-  +'<p>No topo da lista de <b>NPCs</b>, <b>Locais</b> e <b>Missões</b>, o botão de tabela mostra o capítulo inteiro de uma vez; toque no nome de uma coluna pra ordenar. As missões também têm um <b>quadro por status</b>: arraste o cartão pra outra coluna (no celular, toque no cartão e troque o status na página). Missão nova já começa <b>Em andamento</b>.</p>'
+  +'<p>No topo da lista de <b>Personagens</b>, <b>Locais</b> e <b>Missões</b>, o botão de tabela mostra o capítulo inteiro de uma vez; toque no nome de uma coluna pra ordenar. As missões também têm um <b>quadro por status</b>: arraste o cartão pra outra coluna (no celular, toque no cartão e troque o status na página). Missão nova já começa <b>Em andamento</b>.</p>'
   +'<p>Duas páginas pra mesma coisa? No menu <b>···</b> de uma delas, <b>Juntar com outra página…</b> mostra primeiro as de nome igual ou parecido (até com erro de digitação). O texto, as tags e as citações vão pra escolhida; o nome vira apelido e a página antiga vai pra lixeira.</p>'
   +'<p>No <b>Diário</b>, cada sessão nasce numerada e com seções prontas. Em <b>Mapas</b>, marque pinos e trace rotas — e tocando num pino você escreve a anotação do local ali mesmo, sem sair do mapa.</p>'
 
@@ -2728,7 +2771,8 @@ function helpHTML(){
   +'<p>No computador, o grimório é um fichário de couro: o menu fica no couro, a lista de páginas num bolso e a página num bloco de notas. Ao abrir, a capa da campanha gira e aparece a <b>folha de rosto</b>, com a última sessão, as pendências e as páginas marcadas; tocar no nome do grimório, no alto do menu, volta para ela.</p>'
   +'<p>Cada campanha tem a sua capa: na engrenagem ao lado do nome da campanha, <b>Capa da campanha</b> escolhe o couro e o emblema. No celular, a capa aparece um instante ao abrir.</p>'
   +'<p>O <b>lápis</b>, na barra do texto, marca um trecho como suspeita; com o cursor num trecho a lápis, o mesmo botão apaga o lápis quando a teoria se confirma.</p>'
-  +'<p>No computador e no tablet, a primeira imagem de um NPC ou local vira o <b>retrato</b> oval ao lado do título (tocar nele deixa remover); o status vira um <b>selo de cera</b>; a página marcada com a estrela ganha uma <b>fita</b>; e, nas sessões, a hora de cada anotação da mesa fica na margem.</p>'
+  +'<p>O capítulo <b>Personagens</b> serve para todo mundo da história: os NPCs, o seu personagem e o dos outros jogadores. Na ficha de personagem, <b>Adicionar retrato</b>, ao lado do nome, escolhe uma imagem do aparelho e abre a moldura: arraste para posicionar, dê zoom (com a roda do mouse ou com dois dedos) e gire até encaixar. Depois, tocar no retrato deixa ajustar de novo, trocar a imagem ou remover. No celular, o retrato aparece no topo da ficha.</p>'
+  +'<p>No computador e no tablet, a primeira imagem de um personagem ou local vira o <b>retrato</b> oval ao lado do título; o status vira um <b>selo de cera</b>; a página marcada com a estrela ganha uma <b>fita</b>; e, nas sessões, a hora de cada anotação da mesa fica na margem.</p>'
   +'<p>Prefere o visual da versão 1.1? No computador, na engrenagem ao lado do nome da campanha, <b>Visual clássico (1.1)</b> troca o fichário pelo visual anterior na hora, sem perder nenhuma função: a capa da campanha aparece um instante ao abrir, o mapa fica aberto na própria página e a folha de rosto continua no nome do grimório. Para voltar, <b>Visual fichário (2.0)</b>, no mesmo lugar. A escolha vale só para o aparelho em que foi feita.</p>'
   +'<p>No fichário, o mapa fica guardado na página como um rolo: <b>Abrir o mapa</b> desenrola na tela, com os pinos e as rotas, e <b>Enrolar o mapa</b> (ou Esc) guarda de novo. No pé de cada página, <b>anterior</b> e <b>próxima</b> passam pelas páginas do capítulo.</p>'
   +'<p class="versao">Grimório de Aventuras · versão '+VERSAO+'</p>';
@@ -2744,7 +2788,7 @@ function seed(){
   n.tagsManuais=n.tags.slice();
   t+=7*36e5;d.notes.push(n);return n;
  };
- push({cat:cat('NPCs').id,type:'npc',title:'Asterion',tags:['suspeito','pista'],
+ push({cat:cat('Personagens').id,type:'npc',title:'Asterion',tags:['suspeito','pista'],
   fields:{raca:'Humano',statusn:'Desaparecido'},
   html:'<p>Uns 40 anos, cicatriz no queixo, anel de sinete com um corvo. Pagou por informação falsa sobre a estrada do '+ref('castelo de ferro','Castelo de Ferro')+' — talvez a mando da '+ref('guilda dos mercadores','Guilda dos Mercadores')+'. Visto pela última vez na taverna de '+ref('pedra alva','Pedra Alva')+'; sabe mais do que aparenta.</p>'});
  const nCastelo=push({cat:cat('Locais').id,type:'location',title:'Castelo de Ferro',
@@ -3272,7 +3316,7 @@ function renderBackupBar(){
   +'<button class="btn backup-exp" id="backupExportBtn">Exportar</button>'
   +'<button class="backup-x" id="backupDismiss" title="Lembrar em 7 dias">×</button>';
 }
-// a lista de páginas; no PC e no tablet, os NPCs e locais com imagem ganham a miniatura do retrato
+// a lista de páginas; no PC e no tablet, os personagens e locais com imagem ganham a miniatura do retrato
 function renderList(){
  desenharLista();
  miniaturasDaLista();
@@ -3314,7 +3358,7 @@ function desenharLista(){
   const mainLabel=c.ntype==='session'?'Nova sessão':'Nova página';
   act.innerHTML='<button class="btn btn-wax lh-add" id="listAdd">'+icon('plus')+'<span>'+mainLabel+'</span></button>'
    +'<button class="btn btn-wax lh-addm" id="listAddMenu" title="Outros tipos">'+icon('chevD')+'</button>'
-   // NPCs, Locais e Missões: o capítulo inteiro numa tabela (as missões também num quadro por status)
+   // Personagens, Locais e Missões: o capítulo inteiro numa tabela (as missões também num quadro por status)
    +(TIPOS_COM_TABELA.includes(c.ntype)?'<button class="btn lh-tab'+(S.livro&&S.tabelaCat===c.id?' on':'')+'" id="lhTabela" type="button" title="Ver em tabela">'+icon('table')+'</button>':'');
   bindListAdd();
   const tb=$('#lhTabela');
@@ -3364,7 +3408,7 @@ function renderCompendium(host,sub){
   const g=n.fields.etype||'Sem tipo';
   (grp[g]=grp[g]||[]).push(n);
  });
- const order=['NPC','Local','Item','Organização','Monstro','Divindade','Evento','Outro','Sem tipo'];
+ const order=['Personagem','Local','Item','Organização','Monstro','Divindade','Evento','Outro','Sem tipo'];
  host.innerHTML=order.filter(g=>grp[g]&&grp[g].length).map(g=>
   '<div class="nl-h">'+esc(g)+'</div>'+grp[g].sort((a,b)=>a.title.localeCompare(b.title)).map(n=>{
    const bl=backlinksFor(n.id,n.id).length;
@@ -3385,7 +3429,7 @@ function bindListAdd(){
  if(menu)menu.addEventListener('click',async()=>{
   const r=await popover(menu,[
    {id:'text',ic:'quill',label:'Página em branco'},
-   {id:'npc',ic:'person',label:'Ficha de NPC'},
+   {id:'npc',ic:'person',label:'Ficha de Personagem'},
    {id:'location',ic:'tower',label:'Ficha de Local'},
    {id:'mission',ic:'banner',label:'Missão'},
    {id:'session',ic:'book',label:'Sessão de diário'},
@@ -4298,6 +4342,7 @@ async function importData(file){
   limparDadosRecebidos(data);
   const imagens=data.imagens;
   const veio=migrate(data);
+  trocarNPCsPorPersonagens(veio);   // backup antigo: "NPCs" vira "Personagens"
   await receberImagens(imagens);
   await tirarImagensDoTexto(veio);   // backups antigos traziam as imagens dentro do texto
   let aviso='Grimório substituído pelo backup';
@@ -4795,10 +4840,10 @@ function bindGlobal(){
   const f=await formDlg('Nova categoria',[
    {k:'name',label:'Nome',value:'',ph:'ex.: Vilões'},
    {k:'icon',label:'Ícone',type:'icons',value:'leaf'},
-   {k:'ntype',label:'Tipo padrão das páginas',type:'select',opts:['Página','NPC','Local','Missão','Sessão','Mapa'],value:'Página'},
+   {k:'ntype',label:'Tipo padrão das páginas',type:'select',opts:['Página','Personagem','Local','Missão','Sessão','Mapa'],value:'Página'},
   ],'Criar');
   if(!f||!norm(f.name))return;
-  const map={'Página':'text','NPC':'npc','Local':'location','Missão':'mission','Sessão':'session','Mapa':'map'};
+  const map={'Página':'text','Personagem':'npc','Local':'location','Missão':'mission','Sessão':'session','Mapa':'map'};
   const agora=Date.now();
   const c={id:uid(),nb:S.nb,name:norm(f.name),icon:f.icon,ntype:map[f.ntype]||'text',ca:agora,ua:agora};
   DB.categories.push(c);
@@ -5806,7 +5851,7 @@ function renderRefPanel(todas){
   +((target.aliases||[]).length?'<div class="rp-apelidos">Também chamado de '+target.aliases.map(esc).join(', ')+'</div>':'')
   +(target.type==='entity'
     ?'<label class="rp-type"><span>Classificar como</span><select id="rpType">'
-     +['','NPC','Local','Item','Organização','Monstro','Divindade','Evento','Outro'].map(o=>'<option value="'+o+'"'+((target.fields.etype||'')===o?' selected':'')+'>'+(o||'—')+'</option>').join('')
+     +['','Personagem','Local','Item','Organização','Monstro','Divindade','Evento','Outro'].map(o=>'<option value="'+o+'"'+((target.fields.etype||'')===o?' selected':'')+'>'+(o||'—')+'</option>').join('')
      +'</select></label>'
     :'')
   +(excerpt?'<p class="rp-ex">'+esc(excerpt)+(full.length>170?'…':'')+'</p>':'')
@@ -6730,8 +6775,22 @@ const estiloDosRetratos=document.createElement('style');
 document.head.appendChild(estiloDosRetratos);
 const imagensDeRetrato=new Set();
 function retratoNaPagina(n){
- const id=TIPOS_RETRATO.includes(n.type)?primeiraImagem(n):null;
- if(!id)return;
+ const tipos=isMobile()?['npc']:TIPOS_RETRATO;
+ if(!tipos.includes(n.type))return;
+ const id=primeiraImagem(n);
+ if(!id){
+  // ficha de personagem sem imagem: no lugar do retrato fica o botão para adicionar um
+  if(n.type!=='npc')return;
+  const cab=cabecaDaPagina();
+  if(!cab)return;
+  const b=document.createElement('button');
+  b.type='button';
+  b.className='retrato retrato-vazio';
+  b.title='Escolher uma imagem para o retrato';
+  b.innerHTML=icon('person')+'<span>Adicionar retrato</span>';
+  cab.prepend(b);
+  return;
+ }
  if(!imagensDeRetrato.has(id)){
   imagensDeRetrato.add(id);
   estiloDosRetratos.textContent=[...imagensDeRetrato].map(x=>'.com-retrato .page-body img[data-img="'+x+'"]').join(',')+'{display:none}';
@@ -6747,16 +6806,222 @@ function retratoNaPagina(n){
  cab.prepend(r);
  comImagem(id,u=>{r.style.backgroundImage='url("'+u+'")'});
 }
-// tocar no retrato: dá para tirar a imagem (ela fica escondida no texto, então o menu da imagem vem para cá)
+// tocar no retrato: ajustar de novo, trocar a imagem ou tirar (a imagem fica escondida no texto, então o menu dela vem para cá)
 function menuDoRetrato(r){
  const n=noteById(S.noteId);if(!n)return;
- popover(r,[{id:'del',ic:'trash',label:'Remover retrato',danger:true}]).then(escolha=>{
-  if(escolha!=='del'||S.noteId!==n.id)return;
+ popover(r,[
+  {id:'ajustar',ic:'recortar',label:'Ajustar retrato'},
+  {id:'trocar',ic:'image',label:'Trocar imagem'},
+  '-',
+  {id:'del',ic:'trash',label:'Remover retrato',danger:true},
+ ]).then(escolha=>{
+  if(!escolha||S.noteId!==n.id)return;
+  if(escolha==='ajustar'){comImagem(r.dataset.img,u=>editarRetrato(u,r.dataset.img));return}
+  if(escolha==='trocar'){escolherArquivoDoRetrato(r.dataset.img);return}
   const img=$('#pageBody img[data-img="'+r.dataset.img+'"]');
   if(img)img.remove();
   n.html=$('#pageBody').innerHTML;persistNote(n);
   renderPage(n);
  });
+}
+// ---------- a moldura do retrato: escolher a imagem e encaixar (como numa foto de perfil) ----------
+// o retrato guardado tem o formato da moldura oval (92×116), em tamanho 4 vezes maior
+const RETRATO_L=368,RETRATO_A=464;
+let retratoTrocando=null;   // id da imagem do retrato que está sendo trocada (null: retrato novo)
+// abre o seletor de arquivo do aparelho (no celular, a galeria ou a câmera)
+function escolherArquivoDoRetrato(trocar){
+ retratoTrocando=trocar||null;
+ const ent=$('#retratoArquivo');
+ ent.value='';
+ ent.click();
+}
+// carrega a imagem e abre a janela da moldura
+function editarRetrato(endereco,trocar,aoFechar){
+ const pagina=S.noteId;
+ const img=new Image();
+ img.onload=()=>janelaDoRetrato(img,pagina,trocar,aoFechar);
+ img.onerror=()=>{toast('Não consegui abrir esta imagem','warn');if(aoFechar)aoFechar()};
+ img.src=endereco;
+}
+// copia a imagem para uma tela de desenho; se for muito grande, a cópia fica menor (o arrastar fica leve)
+function copiaDaImagem(img,maior){
+ const f=Math.min(1,maior/Math.max(img.naturalWidth,img.naturalHeight));
+ const c=document.createElement('canvas');
+ c.width=Math.max(1,Math.round(img.naturalWidth*f));
+ c.height=Math.max(1,Math.round(img.naturalHeight*f));
+ c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+ return c;
+}
+// deixa o giro entre -180 e 180 graus
+const giroNormal=g=>((g+180)%360+360)%360-180;
+function janelaDoRetrato(img,pagina,trocar,aoFechar){
+ const n=noteById(pagina);
+ if(!n||!img.naturalWidth){if(aoFechar)aoFechar();return}
+ const fonte=copiaDaImagem(img,2048);
+ const w=fonte.width,h=fonte.height;
+ let observador=null;
+ const m=openModal('<div class="m-orn">✦</div><h3 class="m-title">Retrato</h3><p class="m-msg">'+esc(n.title||'Sem nome')+'</p>'
+  +'<div class="rt-palco"><canvas tabindex="0" role="img" aria-label="Prévia do retrato. Arraste para posicionar (ou use as setas do teclado)"></canvas></div>'
+  +'<div class="rt-linha"><span>Zoom</span>'
+  +'<button class="icon-btn rt-menos" type="button" title="Diminuir">'+icon('menos')+'</button>'
+  +'<input class="rt-zoom" type="range" min="1" max="4" step="0.01" value="1" aria-label="Zoom">'
+  +'<button class="icon-btn rt-mais" type="button" title="Aumentar">'+icon('plus')+'</button></div>'
+  +'<div class="rt-linha"><span>Girar</span>'
+  +'<button class="icon-btn rt-esq" type="button" title="Girar 90° para a esquerda">'+icon('girarE')+'</button>'
+  +'<input class="rt-giro" type="range" min="-180" max="180" step="1" value="0" aria-label="Girar">'
+  +'<button class="icon-btn rt-dir" type="button" title="Girar 90° para a direita">'+icon('girarD')+'</button></div>'
+  +'<p class="rt-dica">'+(soToque()?'Arraste para posicionar. Com dois dedos, dá zoom e gira.':'Arraste para posicionar. A roda do mouse dá zoom.')+'</p>'
+  +'<div class="m-actions"><button class="btn rt-outra" type="button">Outra imagem</button>'
+  +'<button class="btn" type="button" data-r="0">Cancelar</button>'
+  +'<button class="btn btn-wax" type="button" data-r="1">Usar este retrato</button></div>',
+  {onClose:()=>{if(observador)observador.disconnect();if(aoFechar)aoFechar()}});
+ m.el.classList.add('m-retrato');
+ const cv=m.el.querySelector('canvas'),ctx=cv.getContext('2d');
+ const zoomEl=m.el.querySelector('.rt-zoom'),giroEl=m.el.querySelector('.rt-giro');
+ // o ajuste: zoom (1 = a imagem cobre a moldura certinho), giro em graus
+ // e o ponto da imagem (a partir do meio dela) que fica no centro da moldura
+ const aj={zoom:1,giro:0,x:0,y:0};
+ let L=0,A=0,mL=0,mA=0;   // tamanho do palco e da moldura oval, na tela
+ function medir(){
+  const dpr=window.devicePixelRatio||1;
+  L=cv.clientWidth;A=cv.clientHeight;
+  cv.width=Math.round(L*dpr);cv.height=Math.round(A*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  mA=A*.8;mL=mA*RETRATO_L/RETRATO_A;   // a moldura ocupa 80% da altura do palco
+ }
+ // a menor escala em que a imagem, girada, ainda cobre a moldura inteira
+ function escala(){
+  const g=aj.giro*Math.PI/180,c=Math.abs(Math.cos(g)),s=Math.abs(Math.sin(g));
+  return aj.zoom*Math.max((mL*c+mA*s)/w,(mL*s+mA*c)/h);
+ }
+ // não deixa sobrar canto vazio na moldura
+ function prender(){
+  const g=aj.giro*Math.PI/180,c=Math.abs(Math.cos(g)),s=Math.abs(Math.sin(g)),e=escala();
+  const lx=Math.max(0,w/2-(mL*c+mA*s)/(2*e)),ly=Math.max(0,h/2-(mL*s+mA*c)/(2*e));
+  aj.x=Math.max(-lx,Math.min(lx,aj.x));
+  aj.y=Math.max(-ly,Math.min(ly,aj.y));
+ }
+ // a mesma conta desenha a prévia e o retrato guardado: o ponto escolhido vai para o centro, gira e aumenta
+ function pintar(c,cx,cy,e){
+  c.save();
+  c.translate(cx,cy);c.rotate(aj.giro*Math.PI/180);c.scale(e,e);c.translate(-aj.x,-aj.y);
+  c.drawImage(fonte,-w/2,-h/2);
+  c.restore();
+ }
+ function desenhar(){
+  ctx.clearRect(0,0,L,A);
+  pintar(ctx,L/2,A/2,escala());
+  // fora da moldura oval, a imagem fica escurecida
+  ctx.beginPath();ctx.rect(0,0,L,A);ctx.ellipse(L/2,A/2,mL/2,mA/2,0,0,Math.PI*2);
+  ctx.fillStyle='rgba(22,13,8,.62)';ctx.fill('evenodd');
+  ctx.beginPath();ctx.ellipse(L/2,A/2,mL/2,mA/2,0,0,Math.PI*2);
+  ctx.lineWidth=2;ctx.strokeStyle='#b6924f';ctx.stroke();
+  zoomEl.value=aj.zoom;giroEl.value=Math.round(aj.giro);
+ }
+ // mexe na imagem mantendo embaixo do dedo (ou do mouse) o mesmo pedaço dela.
+ // q1 e q2: onde estava e onde está o dedo, contando do centro do palco; fator: zoom; giro: graus a somar
+ function mexer(q1,q2,fator,giro){
+  const e1=escala(),g1=aj.giro*Math.PI/180;
+  const px=aj.x+(Math.cos(g1)*q1.x+Math.sin(g1)*q1.y)/e1;
+  const py=aj.y+(-Math.sin(g1)*q1.x+Math.cos(g1)*q1.y)/e1;
+  aj.zoom=Math.max(1,Math.min(4,aj.zoom*fator));
+  aj.giro=giroNormal(aj.giro+giro);
+  const e2=escala(),g2=aj.giro*Math.PI/180;
+  aj.x=px-(Math.cos(g2)*q2.x+Math.sin(g2)*q2.y)/e2;
+  aj.y=py-(-Math.sin(g2)*q2.x+Math.cos(g2)*q2.y)/e2;
+  prender();desenhar();
+ }
+ const centro={x:0,y:0};
+ // arrastar com um dedo ou com o mouse; com dois dedos, zoom e giro ao mesmo tempo
+ const dedos=new Map();
+ // posição do dedo (ou do mouse) contando do centro do palco
+ const doCentro=p=>{const r=cv.getBoundingClientRect();return {x:(p.x-r.left)*L/r.width-L/2,y:(p.y-r.top)*A/r.height-A/2}};
+ cv.addEventListener('pointerdown',e=>{
+  dedos.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  try{cv.setPointerCapture(e.pointerId)}catch(erro){}   // o arrastar continua mesmo se o dedo sair do palco
+ });
+ cv.addEventListener('pointermove',e=>{
+  const d=dedos.get(e.pointerId);
+  if(!d)return;
+  const antes=[...dedos.values()].map(p=>({x:p.x,y:p.y}));
+  d.x=e.clientX;d.y=e.clientY;
+  const agora=[...dedos.values()];
+  if(agora.length===1){mexer(doCentro(antes[0]),doCentro(agora[0]),1,0);return}
+  const [a1,b1]=antes,[a2,b2]=agora;
+  const meio1=doCentro({x:(a1.x+b1.x)/2,y:(a1.y+b1.y)/2}),meio2=doCentro({x:(a2.x+b2.x)/2,y:(a2.y+b2.y)/2});
+  const dist1=Math.hypot(b1.x-a1.x,b1.y-a1.y),dist2=Math.hypot(b2.x-a2.x,b2.y-a2.y);
+  const giro=giroNormal((Math.atan2(b2.y-a2.y,b2.x-a2.x)-Math.atan2(b1.y-a1.y,b1.x-a1.x))*180/Math.PI);
+  mexer(meio1,meio2,dist1?dist2/dist1:1,giro);
+ });
+ const soltar=e=>dedos.delete(e.pointerId);
+ cv.addEventListener('pointerup',soltar);
+ cv.addEventListener('pointercancel',soltar);
+ // a roda do mouse (ou o pinçar do touchpad) dá zoom no ponto do mouse
+ cv.addEventListener('wheel',e=>{
+  e.preventDefault();
+  const q=doCentro({x:e.clientX,y:e.clientY});
+  mexer(q,q,Math.exp(-e.deltaY*.0015),0);
+ },{passive:false});
+ // pelo teclado: as setas movem a imagem
+ cv.addEventListener('keydown',e=>{
+  const passo=e.shiftKey?40:10;
+  const mov={ArrowLeft:[-passo,0],ArrowRight:[passo,0],ArrowUp:[0,-passo],ArrowDown:[0,passo]}[e.key];
+  if(!mov)return;
+  e.preventDefault();
+  mexer(centro,{x:mov[0],y:mov[1]},1,0);
+ });
+ zoomEl.addEventListener('input',()=>mexer(centro,centro,(+zoomEl.value)/aj.zoom,0));
+ giroEl.addEventListener('input',()=>mexer(centro,centro,1,(+giroEl.value)-aj.giro));
+ m.el.addEventListener('click',e=>{
+  if(e.target.closest('.rt-menos')){mexer(centro,centro,1/1.25,0);return}
+  if(e.target.closest('.rt-mais')){mexer(centro,centro,1.25,0);return}
+  if(e.target.closest('.rt-esq')){mexer(centro,centro,1,-90);return}
+  if(e.target.closest('.rt-dir')){mexer(centro,centro,1,90);return}
+  if(e.target.closest('.rt-outra')){m.close();escolherArquivoDoRetrato(trocar);return}
+  const r=e.target.closest('[data-r]');
+  if(!r)return;
+  if(r.dataset.r==='1'){
+   // o retrato guardado: o pedaço que está dentro da moldura, no tamanho final
+   const sai=document.createElement('canvas');
+   sai.width=RETRATO_L;sai.height=RETRATO_A;
+   const c=sai.getContext('2d');
+   c.fillStyle='#d9c7a0';c.fillRect(0,0,RETRATO_L,RETRATO_A);
+   c.imageSmoothingQuality='high';
+   pintar(c,RETRATO_L/2,RETRATO_A/2,escala()*RETRATO_L/mL);
+   guardarRetrato(sai.toDataURL('image/jpeg',.9),pagina,trocar);
+  }
+  m.close();
+ });
+ medir();prender();desenhar();
+ // a janela pode mudar de tamanho (celular girando, janela do navegador): a moldura acompanha
+ observador=new ResizeObserver(()=>{if(cv.isConnected){medir();prender();desenhar()}});
+ observador.observe(cv);
+ cv.focus({preventScroll:true});
+}
+// guarda o retrato: ele entra como a primeira imagem da página, a que vira o retrato
+async function guardarRetrato(dado,pagina,trocar){
+ const n=noteById(pagina);if(!n)return;
+ let id;
+ try{id=await Imagens.guardar(dado)}catch(e){toast('Não consegui guardar o retrato','warn');return}
+ const corpo=S.noteId===n.id?$('#pageBody'):null;
+ if(corpo){
+  // a página está aberta: a troca é feita no texto da tela (assim nada do que foi digitado se perde)
+  const antiga=trocar?corpo.querySelector('img[data-img="'+trocar+'"]'):null;
+  if(antiga)antiga.setAttribute('data-img',id);
+  else{
+   const img=document.createElement('img');
+   img.className='note-img';img.alt='Retrato';img.setAttribute('data-img',id);
+   corpo.prepend(img);
+  }
+  n.html=corpo.innerHTML;
+ }else{
+  n.html=trocar?n.html.replace('data-img="'+trocar+'"','data-img="'+id+'"')
+   :'<img class="note-img" alt="Retrato" data-img="'+id+'">'+n.html;
+ }
+ persistNote(n);
+ if(S.noteId===n.id)renderPage(n);
+ refreshListSoft();
+ toast('Retrato guardado');
 }
 function miniaturasDaLista(){
  if(isMobile())return;
@@ -6770,7 +7035,7 @@ function miniaturasDaLista(){
   comImagem(id,u=>{const s=ic.querySelector('.ni-retrato');if(s)s.style.backgroundImage='url("'+u+'")'});
  });
 }
-// no pé da página: "‹ anterior · NPCs, 1 de 2 · próxima ›", na ordem da lista do capítulo
+// no pé da página: "‹ anterior · Personagens, 1 de 2 · próxima ›", na ordem da lista do capítulo
 function navegacaoDoCapitulo(n){
  const c=n.cat?catById(n.cat):null;
  const rolar=$('#book .page-scroll');
@@ -6785,8 +7050,8 @@ function navegacaoDoCapitulo(n){
   +'<button class="pp-prox" type="button"'+(prox?' data-id="'+prox.id+'" title="'+esc(prox.title)+'"':' disabled')+'>próxima ›</button></nav>');
 }
 function enfeitarPagina(n){
- if(isMobile())return;
  retratoNaPagina(n);
+ if(isMobile()){arrumarCabeca();return}
  selarPagina(n,false);
  navegacaoDoCapitulo(n);
  arrumarCabeca();
@@ -7073,6 +7338,14 @@ function guardarMapaNaHora(){
 
 // ---------- os cliques das novidades ----------
 function ligarNovidades(){
+ // a imagem escolhida para o retrato abre na janela da moldura
+ $('#retratoArquivo').addEventListener('change',e=>{
+  const f=e.target.files&&e.target.files[0];
+  if(!f)return;
+  if(!/^image\//.test(f.type)){toast('Esse arquivo não é uma imagem','warn');return}
+  const u=URL.createObjectURL(f);
+  editarRetrato(u,retratoTrocando,()=>URL.revokeObjectURL(u));
+ });
  document.addEventListener('click',e=>{
   if(e.target.closest('.abrir-mapa')){abrirMapa();return}
   if(e.target.closest('.enrolar-mapa')){enrolarMapa();return}
@@ -7080,7 +7353,7 @@ function ligarNovidades(){
   if(fr){openNote(fr.dataset.id);return}
   if(e.target.closest('.folha-rosto .fr-todas')){setView({kind:'pend'});return}
   const rt=e.target.closest('#book .retrato');
-  if(rt){menuDoRetrato(rt);return}
+  if(rt){if(rt.classList.contains('retrato-vazio'))escolherArquivoDoRetrato();else menuDoRetrato(rt);return}
   const pp=e.target.closest('#book .pe-pagina button[data-id]');
   if(pp){openNote(pp.dataset.id);return}
   // o nome do grimório, no alto do menu, abre a folha de rosto
@@ -7113,6 +7386,9 @@ function ligarNovidades(){
   const versaoSalva=raw&&raw.version;
   const imagensJunto=raw&&raw.imagens;   // (só quando não há IndexedDB: as imagens vão junto das notas)
   DB=raw?migrate(raw):seed();
+  // "NPCs" virou "Personagens": a troca é feita uma vez neste aparelho
+  const renomeou=!AJUSTES.personagens&&trocarNPCsPorPersonagens(DB);
+  AJUSTES.personagens=true;
   // a versão de cada item que está gravada no IndexedDB (para juntar com outra aba depois)
   if(raw&&!salvo.antigo)Store.conhecidas=versoesDe(DB);
   await receberImagens(imagensJunto);
@@ -7131,7 +7407,7 @@ function ligarNovidades(){
   if(open)openNote(open.id,{skipAnim:true});else renderPage(null);
   abrirNaEntrada();
   // salva logo quando é a primeira vez ou quando as notas acabaram de ser convertidas para a versão nova
-  if(!raw||versaoSalva!==DB.version||imagensMovidas||salvo.antigo||copiaJuntada){_pendente=true;flushSave()}
+  if(!raw||versaoSalva!==DB.version||imagensMovidas||salvo.antigo||copiaJuntada||renomeou){_pendente=true;flushSave()}
   pedirArmazenamentoPersistente();
   ghIniciar();
   registrarAplicativo();
