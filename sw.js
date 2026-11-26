@@ -1,7 +1,8 @@
 // Guarda uma cópia do Grimório no aparelho, para ele abrir mesmo sem internet.
 // Com internet, o aplicativo vem sempre do GitHub Pages (a versão mais nova) e a cópia é atualizada.
 // As notas não passam por aqui: elas ficam no navegador e vão para o GitHub pela API.
-const CACHE = 'grimorio-app-v1';
+// mudar este nome a cada versão nova faz cada aparelho trocar a cópia guardada pela nova
+const CACHE = 'grimorio-app-v2';
 const ARQUIVOS = ['./', 'manifest.webmanifest', 'icones/icone-192.png', 'icones/icone-512.png'];
 
 self.addEventListener('install', e => {

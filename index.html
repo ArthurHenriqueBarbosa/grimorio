@@ -1043,9 +1043,542 @@ img.note-img{
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none !important;transition:none !important}
 }
+
+/* ===================== 2.0: novidades ===================== */
+/* lápis: trecho marcado como suspeita, em grafite, com um traço que se desenha (e some quando a teoria se confirma) */
+.lapis{
+  color:#5b574f;font-style:italic;padding-bottom:3px;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none'><path d='M1 3.8C17 2.4 33 4.6 50 3.2S83 2.4 99 3.6' fill='none' stroke='%23857f74' stroke-width='1.4' stroke-linecap='round'/></svg>") left bottom/100% 6px no-repeat;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+}
+.lapis.lapis-novo{animation:lapisRisca .8s ease-out}
+@keyframes lapisRisca{from{background-size:0% 6px;color:var(--ink)}40%{color:#5b574f}to{background-size:100% 6px}}
+.lapis.lapis-sai{animation:lapisApaga .55s ease-in forwards}
+@keyframes lapisApaga{to{background-size:0% 6px;color:var(--ink)}}
+
+/* folha de rosto da campanha (no PC e no tablet); a moldura fica no meio quando cabe, e em tela baixa começa no alto e rola */
+.folha-rosto .page-scroll{display:flex;flex-direction:column;align-items:center;padding:30px 48px 34px}
+.fr-moldura{position:relative;width:100%;max-width:640px;margin:auto 0;padding:30px 34px 26px;text-align:center;
+  border:1px solid #8c6b3f8c;outline:1px solid #8c6b3f59;outline-offset:5px;border-radius:4px;background:#f6ecd540}
+.fr-emblema{display:block;width:58px;height:58px;margin:0 auto 8px;background:var(--tinta-capa,#8c6b3f);
+  -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8'><path stroke='%23000' d='M10 27V13h12v14M8 13h16V7h-2.7v2.6h-2.6V7h-2.7v2.6h-2.6V7h-2.7v2.6H10.7V7H8zM14 27v-5a2 2 0 0 1 4 0v5M7 27h18'/></g></svg>") center/contain no-repeat;mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8'><path stroke='%23000' d='M10 27V13h12v14M8 13h16V7h-2.7v2.6h-2.6V7h-2.7v2.6h-2.6V7h-2.7v2.6H10.7V7H8zM14 27v-5a2 2 0 0 1 4 0v5M7 27h18'/></g></svg>") center/contain no-repeat}
+.fr-sobre{font:600 .78rem var(--f-disp);letter-spacing:.32em;text-transform:uppercase;color:var(--bronze)}
+.fr-nome{margin:4px 0 6px;font:500 2.9rem/1.1 var(--f-body);color:#2c2013}
+.fr-moldura .orn{margin:0 0 8px}
+.fr-moldura .orn svg{margin:0 auto}
+.fr-sub{font:italic 1.05rem var(--f-body);color:var(--ink-faint)}
+.fr-resumo{display:grid;gap:18px;margin:26px 0 6px;text-align:left}
+.fr-bloco h3{display:flex;align-items:center;gap:10px;margin:0 0 8px;font:600 .72rem var(--f-disp);letter-spacing:.22em;text-transform:uppercase;color:var(--seal)}
+.fr-bloco h3::after{content:"";flex:1;height:1px;background:#8c6b3f66}
+.fr-conta{font:600 .8rem var(--f-body);letter-spacing:0;padding:1px 8px;border-radius:999px;background:#7d2b231f}
+.fr-abre{display:flex;align-items:baseline;gap:10px;width:100%;text-align:left;color:var(--ink);border-radius:6px;padding:3px 6px;margin-left:-6px}
+.fr-abre:hover{background:#8c6b3f1c}
+.fr-sessao b{font:500 1.3rem var(--f-body);color:#2c2013}
+.fr-sessao span{font:italic 1rem var(--f-body);color:var(--ink-faint)}
+.fr-trecho{margin:2px 0 0;font-size:.98rem;line-height:1.45;color:var(--ink-soft)}
+.fr-lista{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.fr-lista .fr-abre{align-items:center;font-size:1.02rem}
+.fr-lista i{margin-left:auto;font:italic .9rem var(--f-body);color:var(--ink-faint);white-space:nowrap}
+.fr-caixa{flex:none;width:13px;height:13px;border:1.5px solid var(--bronze);border-radius:2px}
+.fr-todas{margin-top:4px;font:italic .95rem var(--f-body);color:var(--seal);text-decoration:underline;text-underline-offset:3px}
+.fr-marcadas{display:flex;flex-wrap:wrap;gap:8px}
+.fr-chip{width:auto;margin:0;align-items:center;gap:6px;padding:4px 12px;border:1px solid #8a745266;border-radius:999px;background:#f6ecd5;font-size:1rem}
+.fr-chip .ic{width:14px;height:14px;color:var(--seal)}
+.fr-nada{margin:0;font:italic 1rem var(--f-body);color:var(--ink-faint)}
+.fr-capitulos{margin-top:22px;padding-top:12px;border-top:1px solid #8c6b3f40;font:italic 1rem var(--f-body);color:var(--ink-faint)}
+.fr-capitulos b{font-style:normal;font-weight:500;color:var(--ink-soft)}
+.fr-cap{white-space:nowrap}
+.fr-sep{margin:0 9px;color:var(--bronze)}
+
+/* cabeça da página: retrato à esquerda, título no meio, selo de cera à direita
+   (no tablet o título continua encostado à esquerda; o lado sem retrato ou sem selo não ocupa lugar) */
+.cabeca{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center}
+.cabeca .p-title{grid-column:2;grid-row:1}
+.cabeca .orn{grid-column:2;grid-row:2}
+.retrato{grid-column:1;grid-row:1/span 2;justify-self:start;width:92px;height:116px;margin:6px 16px 12px 0;padding:0;border-radius:50%;cursor:pointer;
+  background:#d9c7a0 center/cover no-repeat;border:3px solid #b6924f;
+  box-shadow:0 0 0 1px #6b4f2a,0 0 0 5px #efe2c4,0 0 0 6px #8c6b3f99,0 8px 16px #5a3c1440}
+.selo-titulo{grid-column:3;grid-row:1/span 2;justify-self:end;width:64px;height:64px;margin-left:12px;background:center/contain no-repeat;
+  transform:rotate(-8deg);filter:drop-shadow(0 2px 2px #00000070)}
+.selo-titulo.batendo{animation:carimbo .6s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes carimbo{
+  0%{transform:translateY(-14px) scale(2) rotate(-28deg);opacity:0}
+  60%{transform:scale(.9) rotate(-5deg);opacity:1}
+  100%{transform:scale(1) rotate(-8deg)}
+}
+@keyframes fitaCai{from{transform:translateY(-92px)}to{transform:none}}
+
+/* janela da capa da campanha (engrenagem da campanha): o couro e o emblema */
+.modal.m-capa{width:min(700px,100%)}
+.capa-dlg{display:grid;grid-template-columns:190px minmax(0,1fr);gap:22px;align-items:start;margin:6px 0 2px}
+.capa-amostra{position:relative;height:260px;border-radius:4px 10px 10px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  color:#ecdcbb;text-align:center;box-shadow:inset 0 0 50px #00000066,0 10px 22px #0007}
+.capa-amostra::before{content:"";position:absolute;inset:9px;border:1.5px dashed var(--stitch);border-radius:7px}
+.capa-amostra .emblema{width:44px;height:44px;background:center/44px no-repeat}
+.capa-amostra b{font:600 1.15rem/1.25 var(--f-disp);letter-spacing:.05em;text-shadow:0 1px 0 #000a}
+.capa-amostra i{font:italic .95rem var(--f-accent);color:#b6924f}
+.capa-opcoes h4{margin:0 0 8px;font:600 .72rem var(--f-disp);letter-spacing:.2em;text-transform:uppercase;color:var(--seal)}
+.capa-couros,.capa-emblemas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.capa-couro,.capa-emb{display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid #8a745266;border-radius:8px;background:#f6ecd5;
+  font:500 .95rem var(--f-body);color:var(--ink-soft);text-align:left;white-space:nowrap}
+.capa-couro span{flex:none;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px #0006}
+.capa-emb span{flex:none;width:22px;height:22px;background:var(--ink-soft);
+  -webkit-mask-position:center;-webkit-mask-size:contain;-webkit-mask-repeat:no-repeat;mask-position:center;mask-size:contain;mask-repeat:no-repeat}
+.capa-couro:hover,.capa-emb:hover{border-color:var(--bronze)}
+.capa-couro.on,.capa-emb.on{border-color:var(--seal);box-shadow:inset 3px 0 0 var(--seal);background:#fbf4e3;color:#2c2013}
+.capa-emb.on span{background:var(--seal)}
+@media (max-width:600px){
+  .capa-dlg{grid-template-columns:minmax(0,1fr);gap:14px}
+  .capa-amostra{height:150px}
+  .capa-couros,.capa-emblemas{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* capa da campanha sem o fichário (no celular e no visual clássico): aparece um instante ao abrir o grimório,
+   ao trocar de campanha e ao trocar de visual. Ela começa escondida (hidden) e só o código mostra */
+.capa-celular{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  padding:24px;color:#ecdcbb;text-align:center;box-shadow:inset 0 0 120px #00000080}
+.capa-celular[hidden]{display:none}
+.capa-celular::before{content:"";position:absolute;inset:14px;border:2px dashed var(--stitch);border-radius:12px;pointer-events:none}
+.capa-celular .emblema{width:64px;height:64px;background:center/64px no-repeat}
+.capa-celular b{font:600 2rem/1.25 var(--f-disp);letter-spacing:.06em;text-shadow:0 1px 0 #000a}
+.capa-celular i{font:italic 1.2rem var(--f-accent);color:#b6924f}
+.capa-celular.saindo{animation:capaSai .45s ease-in forwards}
+/* na tela grande, o emblema e as letras crescem */
+@media (min-width:901px){
+  .capa-celular::before{inset:22px;border-radius:16px}
+  .capa-celular .emblema{width:104px;height:104px;background-size:104px}
+  .capa-celular b{font-size:3.2rem}
+  .capa-celular i{font-size:1.6rem}
+}
+@keyframes capaSai{to{opacity:0;transform:translateX(-24%)}}
+/* o couro de cada capa */
+.capa-livro.couro-marrom .fora,.capa-livro.couro-marrom .dentro,.capa-amostra.couro-marrom,.capa-couro.couro-marrom span,.capa-celular.couro-marrom{background:var(--noiseL),radial-gradient(120% 90% at 20% 0%,#4a3222 0%,transparent 55%),radial-gradient(140% 110% at 90% 110%,#160d08 0%,transparent 55%),linear-gradient(160deg,#3a2519,#2b1a11 60%,#231409)}
+.couro-marrom{--tinta-capa:#8c6b3f}
+.capa-livro.couro-vinho .fora,.capa-livro.couro-vinho .dentro,.capa-amostra.couro-vinho,.capa-couro.couro-vinho span,.capa-celular.couro-vinho{background:var(--noiseL),radial-gradient(120% 90% at 20% 0%,#5c2a24 0%,transparent 55%),radial-gradient(140% 110% at 90% 110%,#140605 0%,transparent 55%),linear-gradient(160deg,#4d1f1a,#3b1512 60%,#2b0e0b)}
+.couro-vinho{--tinta-capa:#7d2b23}
+.capa-livro.couro-verde .fora,.capa-livro.couro-verde .dentro,.capa-amostra.couro-verde,.capa-couro.couro-verde span,.capa-celular.couro-verde{background:var(--noiseL),radial-gradient(120% 90% at 20% 0%,#3a4d2c 0%,transparent 55%),radial-gradient(140% 110% at 90% 110%,#0a1107 0%,transparent 55%),linear-gradient(160deg,#2e3f25,#212e1a 60%,#172112)}
+.couro-verde{--tinta-capa:#4a6136}
+.capa-livro.couro-azul .fora,.capa-livro.couro-azul .dentro,.capa-amostra.couro-azul,.capa-couro.couro-azul span,.capa-celular.couro-azul{background:var(--noiseL),radial-gradient(120% 90% at 20% 0%,#2f3f5a 0%,transparent 55%),radial-gradient(140% 110% at 90% 110%,#070b14 0%,transparent 55%),linear-gradient(160deg,#26344d,#1a253a 60%,#121a2b)}
+.couro-azul{--tinta-capa:#34496b}
+.capa-livro.couro-negro .fora,.capa-livro.couro-negro .dentro,.capa-amostra.couro-negro,.capa-couro.couro-negro span,.capa-celular.couro-negro{background:var(--noiseL),radial-gradient(120% 90% at 20% 0%,#3d3935 0%,transparent 55%),radial-gradient(140% 110% at 90% 110%,#080706 0%,transparent 55%),linear-gradient(160deg,#2c2926,#1e1c1a 60%,#151413)}
+.couro-negro{--tinta-capa:#4a4540}
+/* o emblema de cada capa: dourado na capa; na folha de rosto e na janela, a forma do emblema */
+.capa-livro.emb-torre .emblema,.capa-amostra.emb-torre .emblema,.capa-celular.emb-torre .emblema{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8'><path stroke='%23000' stroke-opacity='.55' transform='translate(0 1)' d='M10 27V13h12v14M8 13h16V7h-2.7v2.6h-2.6V7h-2.7v2.6h-2.6V7h-2.7v2.6H10.7V7H8zM14 27v-5a2 2 0 0 1 4 0v5M7 27h18'/><path stroke='%23d9b878' d='M10 27V13h12v14M8 13h16V7h-2.7v2.6h-2.6V7h-2.7v2.6h-2.6V7h-2.7v2.6H10.7V7H8zM14 27v-5a2 2 0 0 1 4 0v5M7 27h18'/></g></svg>")}
+.app.emb-torre .fr-emblema,.capa-emb.emb-torre span{-webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8'><path stroke='%23000' d='M10 27V13h12v14M8 13h16V7h-2.7v2.6h-2.6V7h-2.7v2.6h-2.6V7h-2.7v2.6H10.7V7H8zM14 27v-5a2 2 0 0 1 4 0v5M7 27h18'/></g></svg>");mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8'><path stroke='%23000' d='M10 27V13h12v14M8 13h16V7h-2.7v2.6h-2.6V7h-2.7v2.6h-2.6V7h-2.7v2.6H10.7V7H8zM14 27v-5a2 2 0 0 1 4 0v5M7 27h18'/></g></svg>")}
+.capa-livro.emb-coroa .emblema,.capa-amostra.emb-coroa .emblema,.capa-celular.emb-coroa .emblema{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8'><path stroke='%23000' stroke-opacity='.55' transform='translate(0 1)' d='M6 23l-1.5-12 6.5 5 5-8 5 8 6.5-5L26 23zM6 27h20'/><path stroke='%23d9b878' d='M6 23l-1.5-12 6.5 5 5-8 5 8 6.5-5L26 23zM6 27h20'/></g></svg>")}
+.app.emb-coroa .fr-emblema,.capa-emb.emb-coroa span{-webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8'><path stroke='%23000' d='M6 23l-1.5-12 6.5 5 5-8 5 8 6.5-5L26 23zM6 27h20'/></g></svg>");mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8'><path stroke='%23000' d='M6 23l-1.5-12 6.5 5 5-8 5 8 6.5-5L26 23zM6 27h20'/></g></svg>")}
+.capa-livro.emb-espadas .emblema,.capa-amostra.emb-espadas .emblema,.capa-celular.emb-espadas .emblema{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8'><path stroke='%23000' stroke-opacity='.55' transform='translate(0 1)' d='M24 5L11 18M8.5 15.5l5 5M11 18l-4.5 4.5M5.5 23.5l1 1M8 5l13 13M23.5 15.5l-5 5M21 18l4.5 4.5M26.5 23.5l-1 1'/><path stroke='%23d9b878' d='M24 5L11 18M8.5 15.5l5 5M11 18l-4.5 4.5M5.5 23.5l1 1M8 5l13 13M23.5 15.5l-5 5M21 18l4.5 4.5M26.5 23.5l-1 1'/></g></svg>")}
+.app.emb-espadas .fr-emblema,.capa-emb.emb-espadas span{-webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8'><path stroke='%23000' d='M24 5L11 18M8.5 15.5l5 5M11 18l-4.5 4.5M5.5 23.5l1 1M8 5l13 13M23.5 15.5l-5 5M21 18l4.5 4.5M26.5 23.5l-1 1'/></g></svg>");mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8'><path stroke='%23000' d='M24 5L11 18M8.5 15.5l5 5M11 18l-4.5 4.5M5.5 23.5l1 1M8 5l13 13M23.5 15.5l-5 5M21 18l4.5 4.5M26.5 23.5l-1 1'/></g></svg>")}
+.capa-livro.emb-lua .emblema,.capa-amostra.emb-lua .emblema,.capa-celular.emb-lua .emblema{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8'><path stroke='%23000' stroke-opacity='.55' transform='translate(0 1)' d='M19.5 5.5A11 11 0 1 0 26.5 22 9 9 0 0 1 19.5 5.5zM25 6.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z'/><path stroke='%23d9b878' d='M19.5 5.5A11 11 0 1 0 26.5 22 9 9 0 0 1 19.5 5.5zM25 6.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z'/></g></svg>")}
+.app.emb-lua .fr-emblema,.capa-emb.emb-lua span{-webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8'><path stroke='%23000' d='M19.5 5.5A11 11 0 1 0 26.5 22 9 9 0 0 1 19.5 5.5zM25 6.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z'/></g></svg>");mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8'><path stroke='%23000' d='M19.5 5.5A11 11 0 1 0 26.5 22 9 9 0 0 1 19.5 5.5zM25 6.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z'/></g></svg>")}
+.capa-livro.emb-chave .emblema,.capa-amostra.emb-chave .emblema,.capa-celular.emb-chave .emblema{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8'><path stroke='%23000' stroke-opacity='.55' transform='translate(0 1)' d='M14 16a4.5 4.5 0 1 1-9 0 4.5 4.5 0 1 1 9 0zM14 16h13M23 16v4.5M26.5 16v3.5'/><path stroke='%23d9b878' d='M14 16a4.5 4.5 0 1 1-9 0 4.5 4.5 0 1 1 9 0zM14 16h13M23 16v4.5M26.5 16v3.5'/></g></svg>")}
+.app.emb-chave .fr-emblema,.capa-emb.emb-chave span{-webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8'><path stroke='%23000' d='M14 16a4.5 4.5 0 1 1-9 0 4.5 4.5 0 1 1 9 0zM14 16h13M23 16v4.5M26.5 16v3.5'/></g></svg>");mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8'><path stroke='%23000' d='M14 16a4.5 4.5 0 1 1-9 0 4.5 4.5 0 1 1 9 0zM14 16h13M23 16v4.5M26.5 16v3.5'/></g></svg>")}
+.capa-livro.emb-escudo .emblema,.capa-amostra.emb-escudo .emblema,.capa-celular.emb-escudo .emblema{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8'><path stroke='%23000' stroke-opacity='.55' transform='translate(0 1)' d='M16 4.5l10 3.8v6.9c0 6.4-4.3 10.6-10 12.8-5.7-2.2-10-6.4-10-12.8V8.3zM16 10v12M11.5 15h9'/><path stroke='%23d9b878' d='M16 4.5l10 3.8v6.9c0 6.4-4.3 10.6-10 12.8-5.7-2.2-10-6.4-10-12.8V8.3zM16 10v12M11.5 15h9'/></g></svg>")}
+.app.emb-escudo .fr-emblema,.capa-emb.emb-escudo span{-webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8'><path stroke='%23000' d='M16 4.5l10 3.8v6.9c0 6.4-4.3 10.6-10 12.8-5.7-2.2-10-6.4-10-12.8V8.3zM16 10v12M11.5 15h9'/></g></svg>");mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8'><path stroke='%23000' d='M16 4.5l10 3.8v6.9c0 6.4-4.3 10.6-10 12.8-5.7-2.2-10-6.4-10-12.8V8.3zM16 10v12M11.5 15h9'/></g></svg>")}
+
+/* ===================== 2.0: novidades da página (no PC e no tablet) ===================== */
+@media (min-width:901px){
+  /* o nome do grimório, no alto do menu, abre a folha de rosto */
+  .sidebar .brand{cursor:pointer}
+  /* na lista, o selo de cera fica no lugar da bolinha colorida */
+  .ni-f .st-dot{width:17px;height:17px;border-radius:0;box-shadow:none;background:transparent center/contain no-repeat;
+    filter:drop-shadow(0 1px 1px #0000004d);margin:-3px 0}
+  /* miniatura do retrato na lista */
+  .ni-ic .ni-retrato{display:block;width:26px;height:32px;margin-top:-2px;border-radius:50%;background:#d9c7a0 center/cover no-repeat;
+    box-shadow:0 0 0 1.5px #b6924f,0 0 0 2.5px #6b4f2a66}
+  /* hora na margem: nas sessões, o horário das anotações da mesa vai para a margem, como num diário de bordo */
+  .page-body ul.log{list-style:none;margin:8px 0 16px 64px;padding:0 0 0 14px;border-left:1px solid #7d2b2340}
+  .page-body ul.log li{position:relative;margin:0 0 7px;padding:0}
+  .page-body ul.log li::before{content:none}
+  .page-body ul.log .nh{position:absolute;left:-80px;top:.1em;width:54px;text-align:right;
+    font:italic 500 .95em var(--f-body);color:var(--seal);font-variant-numeric:lining-nums tabular-nums}
+  /* anterior e próxima, no pé da página */
+  .pe-pagina{display:flex;align-items:center;justify-content:center;gap:12px;margin:38px 0 6px;padding-top:12px;
+    border-top:1px solid #8c6b3f40;color:var(--ink-faint)}
+  .pe-pagina button{font:500 1.02rem var(--f-body);color:#4d3722;padding:4px 10px;border-radius:6px}
+  .pe-pagina button:hover:not([disabled]){background:#8c6b3f1c;color:var(--seal)}
+  .pe-pagina button[disabled]{opacity:.35;cursor:default}
+  .pp-onde{font:italic 1rem var(--f-body)}
+  .pp-onde::before,.pp-onde::after{content:"·";margin:0 10px;color:var(--bronze)}
+  /* fita de marcador: aparece no alto da página quando ela está marcada (estrela) */
+  .page.marcada::after{
+    content:"";position:absolute;top:-6px;right:12px;z-index:7;width:17px;height:74px;pointer-events:none;
+    background:linear-gradient(90deg,#5e1f19,#93392e 40%,#7d2b23 70%,#5e1f19);
+    clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);
+  }
+  .page.marcada.fita-nova::after{animation:fitaCai .6s cubic-bezier(.3,1.3,.5,1)}
+  /* selos de cera: um para cada status */
+  .ni-f .st-dot[title="Concluída"],.selo-titulo[data-st="Concluída"]{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><radialGradient id='g' cx='38%' cy='32%' r='75%'><stop offset='0' stop-color='%237f9b5a'/><stop offset='.55' stop-color='%234f6a39'/><stop offset='1' stop-color='%232a3a1d'/></radialGradient></defs><path d='M32.0 2.5C36.0 2.7 40.0 5.6 43.8 7.5C47.6 9.4 52.1 10.9 54.7 13.9C57.3 17.0 58.3 21.6 59.4 25.7C60.5 29.9 62.4 34.8 61.4 38.7C60.5 42.6 56.4 46.0 53.6 49.2C50.8 52.4 48.1 55.9 44.5 58.0C40.9 60.1 36.1 62.0 32.0 61.8C27.9 61.6 23.8 58.7 20.1 56.7C16.4 54.7 12.5 52.8 9.6 49.8C6.7 46.8 3.6 42.7 2.8 38.7C1.9 34.7 3.7 29.9 4.8 25.8C5.9 21.6 6.7 17.0 9.2 13.8C11.7 10.6 15.9 8.4 19.7 6.5C23.5 4.6 28.0 2.3 32.0 2.5Z' fill='url(%23g)'/><circle cx='32' cy='32' r='18.5' fill='none' stroke='%232a3a1d' stroke-opacity='.6' stroke-width='2.2'/><circle cx='32.6' cy='32.8' r='18.5' fill='none' stroke='%23d6e8b8' stroke-opacity='.25' stroke-width='1'/><path d='M24.5 32.5l5.2 5.2 10.4-11' fill='none' stroke='%232a3a1d' stroke-opacity='.85' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/><path d='M24.5 32.5l5.2 5.2 10.4-11' transform='translate(-.5 -.7)' fill='none' stroke='%23d6e8b8' stroke-opacity='.4' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/></svg>")}
+  .ni-f .st-dot[title="Aliado"],.selo-titulo[data-st="Aliado"]{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><radialGradient id='g' cx='38%' cy='32%' r='75%'><stop offset='0' stop-color='%237f9b5a'/><stop offset='.55' stop-color='%234f6a39'/><stop offset='1' stop-color='%232a3a1d'/></radialGradient></defs><path d='M32.0 2.5C36.0 2.7 40.0 5.6 43.8 7.5C47.6 9.4 52.1 10.9 54.7 13.9C57.3 17.0 58.3 21.6 59.4 25.7C60.5 29.9 62.4 34.8 61.4 38.7C60.5 42.6 56.4 46.0 53.6 49.2C50.8 52.4 48.1 55.9 44.5 58.0C40.9 60.1 36.1 62.0 32.0 61.8C27.9 61.6 23.8 58.7 20.1 56.7C16.4 54.7 12.5 52.8 9.6 49.8C6.7 46.8 3.6 42.7 2.8 38.7C1.9 34.7 3.7 29.9 4.8 25.8C5.9 21.6 6.7 17.0 9.2 13.8C11.7 10.6 15.9 8.4 19.7 6.5C23.5 4.6 28.0 2.3 32.0 2.5Z' fill='url(%23g)'/><circle cx='32' cy='32' r='18.5' fill='none' stroke='%232a3a1d' stroke-opacity='.6' stroke-width='2.2'/><circle cx='32.6' cy='32.8' r='18.5' fill='none' stroke='%23d6e8b8' stroke-opacity='.25' stroke-width='1'/><path d='M24.5 32.5l5.2 5.2 10.4-11' fill='none' stroke='%232a3a1d' stroke-opacity='.85' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/><path d='M24.5 32.5l5.2 5.2 10.4-11' transform='translate(-.5 -.7)' fill='none' stroke='%23d6e8b8' stroke-opacity='.4' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/></svg>")}
+  .ni-f .st-dot[title="Falhou"],.selo-titulo[data-st="Falhou"]{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><radialGradient id='g' cx='38%' cy='32%' r='75%'><stop offset='0' stop-color='%23b44a3c'/><stop offset='.55' stop-color='%237d2b23'/><stop offset='1' stop-color='%234c1712'/></radialGradient></defs><path d='M32.0 2.5C36.0 2.7 40.0 5.6 43.8 7.5C47.6 9.4 52.1 10.9 54.7 13.9C57.3 17.0 58.3 21.6 59.4 25.7C60.5 29.9 62.4 34.8 61.4 38.7C60.5 42.6 56.4 46.0 53.6 49.2C50.8 52.4 48.1 55.9 44.5 58.0C40.9 60.1 36.1 62.0 32.0 61.8C27.9 61.6 23.8 58.7 20.1 56.7C16.4 54.7 12.5 52.8 9.6 49.8C6.7 46.8 3.6 42.7 2.8 38.7C1.9 34.7 3.7 29.9 4.8 25.8C5.9 21.6 6.7 17.0 9.2 13.8C11.7 10.6 15.9 8.4 19.7 6.5C23.5 4.6 28.0 2.3 32.0 2.5Z' fill='url(%23g)'/><circle cx='32' cy='32' r='18.5' fill='none' stroke='%234c1712' stroke-opacity='.6' stroke-width='2.2'/><circle cx='32.6' cy='32.8' r='18.5' fill='none' stroke='%23f2b5a6' stroke-opacity='.25' stroke-width='1'/><path d='M25.5 25.5l13 13M38.5 25.5l-13 13' fill='none' stroke='%234c1712' stroke-opacity='.85' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/><path d='M25.5 25.5l13 13M38.5 25.5l-13 13' transform='translate(-.5 -.7)' fill='none' stroke='%23f2b5a6' stroke-opacity='.4' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/></svg>")}
+  .ni-f .st-dot[title="Hostil"],.selo-titulo[data-st="Hostil"]{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><radialGradient id='g' cx='38%' cy='32%' r='75%'><stop offset='0' stop-color='%23b44a3c'/><stop offset='.55' stop-color='%237d2b23'/><stop offset='1' stop-color='%234c1712'/></radialGradient></defs><path d='M32.0 2.5C36.0 2.7 40.0 5.6 43.8 7.5C47.6 9.4 52.1 10.9 54.7 13.9C57.3 17.0 58.3 21.6 59.4 25.7C60.5 29.9 62.4 34.8 61.4 38.7C60.5 42.6 56.4 46.0 53.6 49.2C50.8 52.4 48.1 55.9 44.5 58.0C40.9 60.1 36.1 62.0 32.0 61.8C27.9 61.6 23.8 58.7 20.1 56.7C16.4 54.7 12.5 52.8 9.6 49.8C6.7 46.8 3.6 42.7 2.8 38.7C1.9 34.7 3.7 29.9 4.8 25.8C5.9 21.6 6.7 17.0 9.2 13.8C11.7 10.6 15.9 8.4 19.7 6.5C23.5 4.6 28.0 2.3 32.0 2.5Z' fill='url(%23g)'/><circle cx='32' cy='32' r='18.5' fill='none' stroke='%234c1712' stroke-opacity='.6' stroke-width='2.2'/><circle cx='32.6' cy='32.8' r='18.5' fill='none' stroke='%23f2b5a6' stroke-opacity='.25' stroke-width='1'/><path d='M25.5 25.5l13 13M38.5 25.5l-13 13' fill='none' stroke='%234c1712' stroke-opacity='.85' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/><path d='M25.5 25.5l13 13M38.5 25.5l-13 13' transform='translate(-.5 -.7)' fill='none' stroke='%23f2b5a6' stroke-opacity='.4' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/></svg>")}
+  .ni-f .st-dot[title="Em andamento"],.selo-titulo[data-st="Em andamento"]{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><radialGradient id='g' cx='38%' cy='32%' r='75%'><stop offset='0' stop-color='%23d3a84f'/><stop offset='.55' stop-color='%239a7232'/><stop offset='1' stop-color='%235e4219'/></radialGradient></defs><path d='M32.0 2.5C36.0 2.7 40.0 5.6 43.8 7.5C47.6 9.4 52.1 10.9 54.7 13.9C57.3 17.0 58.3 21.6 59.4 25.7C60.5 29.9 62.4 34.8 61.4 38.7C60.5 42.6 56.4 46.0 53.6 49.2C50.8 52.4 48.1 55.9 44.5 58.0C40.9 60.1 36.1 62.0 32.0 61.8C27.9 61.6 23.8 58.7 20.1 56.7C16.4 54.7 12.5 52.8 9.6 49.8C6.7 46.8 3.6 42.7 2.8 38.7C1.9 34.7 3.7 29.9 4.8 25.8C5.9 21.6 6.7 17.0 9.2 13.8C11.7 10.6 15.9 8.4 19.7 6.5C23.5 4.6 28.0 2.3 32.0 2.5Z' fill='url(%23g)'/><circle cx='32' cy='32' r='18.5' fill='none' stroke='%235e4219' stroke-opacity='.6' stroke-width='2.2'/><circle cx='32.6' cy='32.8' r='18.5' fill='none' stroke='%23f7dfa8' stroke-opacity='.25' stroke-width='1'/><path d='M25.5 23.5h13M25.5 40.5h13M27 23.5c0 5.5 10 9 10 17M37 23.5c0 5.5-10 9-10 17' fill='none' stroke='%235e4219' stroke-opacity='.85' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/><path d='M25.5 23.5h13M25.5 40.5h13M27 23.5c0 5.5 10 9 10 17M37 23.5c0 5.5-10 9-10 17' transform='translate(-.5 -.7)' fill='none' stroke='%23f7dfa8' stroke-opacity='.4' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/></svg>")}
+  .ni-f .st-dot[title="Abandonada"],.selo-titulo[data-st="Abandonada"]{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><radialGradient id='g' cx='38%' cy='32%' r='75%'><stop offset='0' stop-color='%23a3967c'/><stop offset='.55' stop-color='%237c6e54'/><stop offset='1' stop-color='%234d4434'/></radialGradient></defs><path d='M32.0 2.5C36.0 2.7 40.0 5.6 43.8 7.5C47.6 9.4 52.1 10.9 54.7 13.9C57.3 17.0 58.3 21.6 59.4 25.7C60.5 29.9 62.4 34.8 61.4 38.7C60.5 42.6 56.4 46.0 53.6 49.2C50.8 52.4 48.1 55.9 44.5 58.0C40.9 60.1 36.1 62.0 32.0 61.8C27.9 61.6 23.8 58.7 20.1 56.7C16.4 54.7 12.5 52.8 9.6 49.8C6.7 46.8 3.6 42.7 2.8 38.7C1.9 34.7 3.7 29.9 4.8 25.8C5.9 21.6 6.7 17.0 9.2 13.8C11.7 10.6 15.9 8.4 19.7 6.5C23.5 4.6 28.0 2.3 32.0 2.5Z' fill='url(%23g)'/><circle cx='32' cy='32' r='18.5' fill='none' stroke='%234d4434' stroke-opacity='.6' stroke-width='2.2'/><circle cx='32.6' cy='32.8' r='18.5' fill='none' stroke='%23e6dcc6' stroke-opacity='.25' stroke-width='1'/><path d='M24 32h16' fill='none' stroke='%234d4434' stroke-opacity='.85' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/><path d='M24 32h16' transform='translate(-.5 -.7)' fill='none' stroke='%23e6dcc6' stroke-opacity='.4' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/></svg>")}
+  .ni-f .st-dot[title="Morto"],.selo-titulo[data-st="Morto"]{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><radialGradient id='g' cx='38%' cy='32%' r='75%'><stop offset='0' stop-color='%23a3967c'/><stop offset='.55' stop-color='%237c6e54'/><stop offset='1' stop-color='%234d4434'/></radialGradient></defs><path d='M32.0 2.5C36.0 2.7 40.0 5.6 43.8 7.5C47.6 9.4 52.1 10.9 54.7 13.9C57.3 17.0 58.3 21.6 59.4 25.7C60.5 29.9 62.4 34.8 61.4 38.7C60.5 42.6 56.4 46.0 53.6 49.2C50.8 52.4 48.1 55.9 44.5 58.0C40.9 60.1 36.1 62.0 32.0 61.8C27.9 61.6 23.8 58.7 20.1 56.7C16.4 54.7 12.5 52.8 9.6 49.8C6.7 46.8 3.6 42.7 2.8 38.7C1.9 34.7 3.7 29.9 4.8 25.8C5.9 21.6 6.7 17.0 9.2 13.8C11.7 10.6 15.9 8.4 19.7 6.5C23.5 4.6 28.0 2.3 32.0 2.5Z' fill='url(%23g)'/><circle cx='32' cy='32' r='18.5' fill='none' stroke='%234d4434' stroke-opacity='.6' stroke-width='2.2'/><circle cx='32.6' cy='32.8' r='18.5' fill='none' stroke='%23e6dcc6' stroke-opacity='.25' stroke-width='1'/><path d='M32 22v20M25.5 28h13' fill='none' stroke='%234d4434' stroke-opacity='.85' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/><path d='M32 22v20M25.5 28h13' transform='translate(-.5 -.7)' fill='none' stroke='%23e6dcc6' stroke-opacity='.4' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/></svg>")}
+  .ni-f .st-dot[title="Desaparecido"],.selo-titulo[data-st="Desaparecido"]{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><radialGradient id='g' cx='38%' cy='32%' r='75%'><stop offset='0' stop-color='%23a3967c'/><stop offset='.55' stop-color='%237c6e54'/><stop offset='1' stop-color='%234d4434'/></radialGradient></defs><path d='M32.0 2.5C36.0 2.7 40.0 5.6 43.8 7.5C47.6 9.4 52.1 10.9 54.7 13.9C57.3 17.0 58.3 21.6 59.4 25.7C60.5 29.9 62.4 34.8 61.4 38.7C60.5 42.6 56.4 46.0 53.6 49.2C50.8 52.4 48.1 55.9 44.5 58.0C40.9 60.1 36.1 62.0 32.0 61.8C27.9 61.6 23.8 58.7 20.1 56.7C16.4 54.7 12.5 52.8 9.6 49.8C6.7 46.8 3.6 42.7 2.8 38.7C1.9 34.7 3.7 29.9 4.8 25.8C5.9 21.6 6.7 17.0 9.2 13.8C11.7 10.6 15.9 8.4 19.7 6.5C23.5 4.6 28.0 2.3 32.0 2.5Z' fill='url(%23g)'/><circle cx='32' cy='32' r='18.5' fill='none' stroke='%234d4434' stroke-opacity='.6' stroke-width='2.2'/><circle cx='32.6' cy='32.8' r='18.5' fill='none' stroke='%23e6dcc6' stroke-opacity='.25' stroke-width='1'/><path d='M27.5 27.5a4.5 4.5 0 1 1 6.6 4c-1.5.8-2.1 1.7-2.1 3.3v1.2M32 40.6v.1' fill='none' stroke='%234d4434' stroke-opacity='.85' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/><path d='M27.5 27.5a4.5 4.5 0 1 1 6.6 4c-1.5.8-2.1 1.7-2.1 3.3v1.2M32 40.6v.1' transform='translate(-.5 -.7)' fill='none' stroke='%23e6dcc6' stroke-opacity='.4' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/></svg>")}
+  .ni-f .st-dot[title="Neutro"],.selo-titulo[data-st="Neutro"]{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><radialGradient id='g' cx='38%' cy='32%' r='75%'><stop offset='0' stop-color='%23b49768'/><stop offset='.55' stop-color='%238a7452'/><stop offset='1' stop-color='%2354452f'/></radialGradient></defs><path d='M32.0 2.5C36.0 2.7 40.0 5.6 43.8 7.5C47.6 9.4 52.1 10.9 54.7 13.9C57.3 17.0 58.3 21.6 59.4 25.7C60.5 29.9 62.4 34.8 61.4 38.7C60.5 42.6 56.4 46.0 53.6 49.2C50.8 52.4 48.1 55.9 44.5 58.0C40.9 60.1 36.1 62.0 32.0 61.8C27.9 61.6 23.8 58.7 20.1 56.7C16.4 54.7 12.5 52.8 9.6 49.8C6.7 46.8 3.6 42.7 2.8 38.7C1.9 34.7 3.7 29.9 4.8 25.8C5.9 21.6 6.7 17.0 9.2 13.8C11.7 10.6 15.9 8.4 19.7 6.5C23.5 4.6 28.0 2.3 32.0 2.5Z' fill='url(%23g)'/><circle cx='32' cy='32' r='18.5' fill='none' stroke='%2354452f' stroke-opacity='.6' stroke-width='2.2'/><circle cx='32.6' cy='32.8' r='18.5' fill='none' stroke='%23ecdcbb' stroke-opacity='.25' stroke-width='1'/><path d='M25 29h14M25 35h14' fill='none' stroke='%2354452f' stroke-opacity='.85' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/><path d='M25 29h14M25 35h14' transform='translate(-.5 -.7)' fill='none' stroke='%23ecdcbb' stroke-opacity='.4' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/></svg>")}
+  .ni-f .st-dot[title="Desconhecido"],.selo-titulo[data-st="Desconhecido"]{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><radialGradient id='g' cx='38%' cy='32%' r='75%'><stop offset='0' stop-color='%23b49768'/><stop offset='.55' stop-color='%238a7452'/><stop offset='1' stop-color='%2354452f'/></radialGradient></defs><path d='M32.0 2.5C36.0 2.7 40.0 5.6 43.8 7.5C47.6 9.4 52.1 10.9 54.7 13.9C57.3 17.0 58.3 21.6 59.4 25.7C60.5 29.9 62.4 34.8 61.4 38.7C60.5 42.6 56.4 46.0 53.6 49.2C50.8 52.4 48.1 55.9 44.5 58.0C40.9 60.1 36.1 62.0 32.0 61.8C27.9 61.6 23.8 58.7 20.1 56.7C16.4 54.7 12.5 52.8 9.6 49.8C6.7 46.8 3.6 42.7 2.8 38.7C1.9 34.7 3.7 29.9 4.8 25.8C5.9 21.6 6.7 17.0 9.2 13.8C11.7 10.6 15.9 8.4 19.7 6.5C23.5 4.6 28.0 2.3 32.0 2.5Z' fill='url(%23g)'/><circle cx='32' cy='32' r='18.5' fill='none' stroke='%2354452f' stroke-opacity='.6' stroke-width='2.2'/><circle cx='32.6' cy='32.8' r='18.5' fill='none' stroke='%23ecdcbb' stroke-opacity='.25' stroke-width='1'/><path d='M27.5 27.5a4.5 4.5 0 1 1 6.6 4c-1.5.8-2.1 1.7-2.1 3.3v1.2M32 40.6v.1' fill='none' stroke='%2354452f' stroke-opacity='.85' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/><path d='M27.5 27.5a4.5 4.5 0 1 1 6.6 4c-1.5.8-2.1 1.7-2.1 3.3v1.2M32 40.6v.1' transform='translate(-.5 -.7)' fill='none' stroke='%23ecdcbb' stroke-opacity='.4' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/></svg>")}
+}
+
+/* ===================== 2.0: o fichário (só no PC, tela a partir de 1280 px) ===================== */
+/* enfeites do fichário: só aparecem no PC (no celular continua simples) */
+.bolso,.argolas{display:none}
+</style>
+<style id="estilo-fichario">
+/* o estilo do fichário fica separado: no visual clássico este bloco inteiro é desligado
+   e o PC fica com o visual da 1.1 (as novidades da página continuam, como no tablet) */
+@media (min-width:1280px){
+
+  /* letras de livro: nomes e títulos em Garamond; rótulos em itálico, no lugar das maiúsculas espaçadas */
+  .list-title{font:500 1.34rem var(--f-body);letter-spacing:0;color:#33250f}
+  .lh-add{font:600 .95rem var(--f-body);letter-spacing:0;padding:7px 12px}
+  .nl-h{margin:16px 4px 2px;font:italic 400 .98rem var(--f-accent);letter-spacing:0;text-transform:none}
+  /* cada página é uma linha do índice, separada por pontilhado, como no sumário de um livro */
+  .ni{padding:10px 8px 10px 9px;margin-bottom:0;border-radius:0;background:none;border:0;
+    border-bottom:1px dotted #8a745273;border-left:3px solid transparent;box-shadow:none;transition:background .12s}
+  .ni:hover{transform:none;box-shadow:none;border-color:transparent;border-bottom-color:#8a745273}
+  @media (hover:hover){.ni:hover{background:#f6ecd466}}
+  .ni.on{background:#f9f1dec2;border-color:transparent;border-bottom-color:#8a745273;border-left-color:var(--seal);box-shadow:none}
+  .ni-t{font:500 1.06rem/1.3 var(--f-body);letter-spacing:0;color:#2c2013}
+  /* cabeçalho da página: tipo e capítulo em itálico, título centralizado como a abertura de um capítulo */
+  .p-type{font:italic 400 1rem var(--f-accent);letter-spacing:0;text-transform:none;border:0;border-radius:0;padding:0;background:none}
+  .p-type .ic{width:15px;height:15px}
+  .p-cat{font:italic 1rem var(--f-accent)}
+  .p-title{padding:12px 0 6px;text-align:center;font:500 2.3rem/1.15 var(--f-body);letter-spacing:0;color:#2c2013}
+  .orn{margin:0 0 16px}
+  .orn svg{margin:0 auto}
+  /* o título fica no meio da página: com retrato ou selo, os dois lados da cabeça têm a mesma largura */
+  .cabeca.tem-selo{grid-template-columns:76px minmax(0,1fr) 76px}
+  .cabeca.tem-retrato{grid-template-columns:108px minmax(0,1fr) 108px}
+  .retrato{margin:6px 0 12px}
+  .selo-titulo{margin-left:0}
+  .tags-row{justify-content:center;margin:0 0 18px}
+  .tsug{left:50%;transform:translateX(-50%)}
+  /* ficha sem caixa: só um traço em cima e outro embaixo, como um formulário impresso */
+  .fields{padding:8px 2px;margin:0 0 16px;background:none;border:0;border-radius:0;border-top:1px solid #8c6b3f40;border-bottom:1px solid #8c6b3f40}
+  .fld>span{font:italic 400 .98rem var(--f-accent);letter-spacing:0;text-transform:none;color:var(--ink-faint)}
+  .fld input{border-bottom:1px dotted #8a745280;padding:0 0 1px;font-size:1rem}
+  /* barra do editor e do mapa discretas: só um traço embaixo */
+  .tbar{padding:4px 0;margin:0 0 12px;border-radius:0;background:#ebdebfcc;border:0;border-bottom:1px solid #8a745240;box-shadow:none}
+  .tb-lbl{font:italic 400 1rem var(--f-accent);letter-spacing:0;text-transform:none}
+  .tb-sel{border:0;background-color:transparent}
+  .map-tools{padding:4px 0;margin-bottom:6px;border-radius:0;background:none;border:0;border-bottom:1px solid #8a745240}
+  /* títulos dentro do texto e letra capitular no primeiro parágrafo */
+  .page-body h1,.page-body h2,.page-body h3,.pp-note h1,.pp-note h2,.pp-note h3{font-family:var(--f-body);color:#33250f;letter-spacing:0;
+    line-height:1.2;margin:1.2em 0 .35em;font-weight:500}
+  .page-body h1{font-size:1.75rem}
+  .page-body h2{font-size:1.4rem;padding-bottom:0;border-bottom:0}
+  .page-body h3{font-size:1.18rem;font-style:italic;color:#5c4930}
+  .page-body>p:first-of-type::first-letter{initial-letter:2;-webkit-initial-letter:2;font-family:var(--f-accent);color:var(--seal);margin-right:.08em}
+  .page-body ol li::marker,.pp-note ol li::marker{font-family:var(--f-body);font-size:.95em}
+  /* rótulos pequenos e nomes nas listas, painéis e janelas */
+  .bl-h,.rp-bl-h{font:italic 400 1rem var(--f-accent);letter-spacing:0;text-transform:none;color:var(--ink-faint)}
+  .rp-bl-h{font-size:.98rem}
+  .map-hint{font:italic 400 .95rem var(--f-accent);letter-spacing:0;color:var(--ink-faint)}
+  .map-note-h{margin:6px 0 8px;font:500 1.4rem var(--f-body);letter-spacing:0;text-transform:none;color:#33250f}
+  .rp-it>span{font:600 1rem var(--f-body);letter-spacing:0}
+  .pp-name{font:600 1.12rem var(--f-body)}
+  .pp-lbl,.rp-type>span{font:italic 400 .95rem var(--f-accent);letter-spacing:0;text-transform:none;color:var(--ink-faint)}
+  .backup-bar .backup-exp{font:600 .86rem var(--f-body);letter-spacing:0}
+  .lx-b{font:600 .8rem var(--f-body);letter-spacing:0}
+  .pd-pag{font:600 1rem var(--f-body);letter-spacing:0}
+  .tb-modos button{font:600 .82rem var(--f-body);letter-spacing:0}
+  .tb-nome{font:600 1rem var(--f-body);letter-spacing:0}
+  .qd-h{font:italic 400 .98rem/1.3 var(--f-accent);letter-spacing:0;text-transform:none}
+  .qd-card b{font:600 .95rem/1.3 var(--f-body);letter-spacing:0}
+  .jn-t{font:600 1rem var(--f-body)}
+  .ntb th{font:600 .92rem var(--f-body);letter-spacing:0;text-transform:none}
+  .rp-ligar{font:600 .85rem var(--f-body);letter-spacing:0}
+  .rp-mais{font:600 .88rem var(--f-body);letter-spacing:0}
+  .rp-head h3{font:600 1.3rem var(--f-body);letter-spacing:0}
+  .s-h{font:italic 400 .98rem var(--f-accent);letter-spacing:0;text-transform:none}
+  .s-foot{font:italic .9rem var(--f-accent);letter-spacing:0}
+  .s-t{font:600 1.04rem var(--f-body)}
+  .m-title{font:500 1.45rem var(--f-body);letter-spacing:0}
+  .m-fld>span{font:italic 400 1rem var(--f-accent);letter-spacing:0;text-transform:none;color:var(--ink-faint)}
+  .imp-b b{font:600 1.05rem var(--f-body);letter-spacing:0}
+  .qc-dest-l{font:italic 400 .98rem var(--f-accent);letter-spacing:0;text-transform:none;color:var(--ink-faint)}
+  /* no fichário a página troca na hora, sem a animação de virar */
+  .book.turn .page{animation:none}
+  /* no modo organizar, a barra de ações sobe para cima do bolso (senão o couro do bolso cobre os botões);
+     os avisos voltam para o pé da tela, longe da barra */
+  .org-bar{margin-bottom:112px}
+  body.organizando #toastRoot{bottom:22px}
+  /* a margem do fichário fica dentro da tela (sem isto, a página do navegador ficava 20 px mais alta que a tela) */
+  body{display:flow-root}
+  /* o painel de referência fechado fica escondido junto da página, sem passar da beira da tela
+     (passando, o navegador podia rolar o fichário inteiro para o lado) */
+  .ref-panel{transform:translateX(24px);visibility:hidden;
+    transition:transform .3s cubic-bezier(.25,.8,.3,1),opacity .25s,visibility 0s linear .3s}
+  .ref-panel.open{transform:none;visibility:visible;transition-delay:0s}
+  /* o emblema do menu: a forma vem da capa da campanha */
+  .app[class*="emb-"] .brand-orn{-webkit-mask-position:center;-webkit-mask-size:contain;-webkit-mask-repeat:no-repeat;
+    mask-position:center;mask-size:contain;mask-repeat:no-repeat}
+  /* a mesa: tábuas de madeira escura, à luz de vela */
+  body{background:#3a2212}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 70% 60% at 14% 6%,#ffb45a2e,#00000000 70%),radial-gradient(ellipse 90% 85% at 50% 42%,#00000000 45%,#000000a6 100%),radial-gradient(ellipse 46px 13px at 21% 31%,#1c0e06b0,#2a160a55 45%,#00000000 72%),radial-gradient(ellipse 30px 9px at 63% 77%,#1c0e06a0,#2a160a40 45%,#00000000 72%),radial-gradient(ellipse 38px 11px at 88% 14%,#1c0e0690,#2a160a40 45%,#00000000 72%),var(--noiseL),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='600'><filter id='w' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='0.006 0.42' numOctaves='4' seed='21' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1  0 0 0 0 0.06  0 0 0 0 0.03  0 0 0 1.2 -0.35'/></filter><rect width='100%25' height='100%25' filter='url(%23w)'/></svg>"),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='600'><filter id='w' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='0.003 0.11' numOctaves='4' seed='9' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.52  0 0 0 0 0.33  0 0 0 0 0.18  0 0 0 0.85 -0.5'/></filter><rect width='100%25' height='100%25' filter='url(%23w)'/></svg>"),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='600'><filter id='w' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='0.0022 0.075' numOctaves='4' seed='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.07  0 0 0 0 0.04  0 0 0 0 0.02  0 0 0 1.6 -0.55'/></filter><rect width='100%25' height='100%25' filter='url(%23w)'/></svg>"),repeating-linear-gradient(180deg,#00000000 0 156px,#0c0603e0 156px 158px,#ffd9a514 158px 159px,#00000000 159px 160px),repeating-linear-gradient(180deg,#0000002e 0 160px,#ffc88a0d 160px 320px,#00000012 320px 480px,#ffc88a06 480px 640px),linear-gradient(175deg,#5b3920,#4a2d18 45%,#3a2212);will-change:transform}
+
+  /* o fichário aberto: à esquerda o couro com o menu e o bolso da lista; à direita o bloco de notas */
+  .app{
+    --borda:14px;--menu:clamp(232px,16vw,300px);
+    /* como num livro, as duas metades têm o mesmo tamanho: a lombada fica no meio */
+    --lombada:50%;
+    position:relative;isolation:isolate;
+    width:calc(100vw - 48px);max-width:1880px;height:calc(100dvh - 40px);margin:20px auto;padding:var(--borda);
+    grid-template-columns:var(--menu) minmax(0,1fr) 50%;grid-template-rows:minmax(0,1fr);
+  }
+  /* as duas metades de couro, com a costura em volta e o vinco no meio */
+  .app::before,.app::after{content:"";position:absolute;top:0;bottom:0;z-index:-1;background:var(--noiseL),radial-gradient(120% 90% at 20% 0%,#4a3222 0%,transparent 55%),radial-gradient(140% 110% at 90% 110%,#160d08 0%,transparent 55%),linear-gradient(160deg,#3a2519,#2b1a11 60%,#231409);
+    outline:2px dashed var(--stitch);outline-offset:-8px}
+  .app::before{left:0;width:var(--lombada);border-radius:14px 3px 3px 14px;
+    box-shadow:inset -14px 0 18px -14px #000000a6,0 24px 44px -16px #000000a0,0 5px 12px #0000004d}
+  .app::after{left:var(--lombada);right:0;border-radius:3px 14px 14px 3px;
+    box-shadow:inset 18px 0 22px -16px #000000bf,0 24px 44px -16px #000000a0,0 5px 12px #0000004d}
+
+  /* o menu fica no couro, como na versão 1 */
+  .sidebar{background:transparent;box-shadow:none}
+  .side-in{inset:16px 6px 14px 12px;border:0;padding:14px 10px 8px}
+  .brand-orn{font-size:0;height:34px;background:center/34px no-repeat;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8'><path stroke='%23000' stroke-opacity='.55' transform='translate(0 1)' d='M10 27V13h12v14M8 13h16V7h-2.7v2.6h-2.6V7h-2.7v2.6h-2.6V7h-2.7v2.6H10.7V7H8zM14 27v-5a2 2 0 0 1 4 0v5M7 27h18'/><path stroke='%23d9b878' d='M10 27V13h12v14M8 13h16V7h-2.7v2.6h-2.6V7h-2.7v2.6h-2.6V7h-2.7v2.6H10.7V7H8zM14 27v-5a2 2 0 0 1 4 0v5M7 27h18'/></g></svg>")}
+  .nb-row select{font:600 .98rem var(--f-body);letter-spacing:0}
+  .app[class*="emb-"] .sidebar .brand-orn{background:#c9a467}
+  .app .sidebar .brand:hover h1{color:#f6e7c4}
+  /* divisória dourada com losango entre os grupos do menu */
+  .views::before,.side-foot::before{content:"";display:block;height:10px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><path d='M5 .6 9.4 5 5 9.4.6 5Z' fill='%23b6924f'/></svg>") center/9px 9px no-repeat,linear-gradient(#b6924f73,#b6924f73) left center/calc(50% - 11px) 1px no-repeat,linear-gradient(#b6924f73,#b6924f73) right center/calc(50% - 11px) 1px no-repeat}
+  .views::before{margin:2px 0 6px}
+  .side-foot{border-top:0;padding-top:0}
+  .side-foot::before{flex:1 1 100%;margin:0 0 2px}
+
+  /* a lista é uma folha guardada no bolso de couro */
+  /* a folha fica no meio do bolso; em tela grande ela não passa de 480px, e sobra couro dos lados */
+  .list-pane{justify-self:center;width:calc(100% - 14px);max-width:480px;margin:14px 0 0;border:0;border-radius:3px 3px 0 0;color:var(--ink);
+    background:var(--noise),linear-gradient(180deg,#f2e7cd,#ebdec1);
+    box-shadow:0 1px 2px #0000004d,0 14px 26px -10px #000000b3}
+  .list-head{border-bottom-color:#8a745266}
+  .note-list{padding-bottom:124px}
+  .bolso{display:block;position:absolute;grid-area:1/2/2/3;left:0;right:0;margin:0 auto;width:min(calc(100% + 14px),508px);bottom:0;height:112px;z-index:3;
+    border-radius:9px 9px 3px 3px;background:var(--noiseL),radial-gradient(120% 90% at 20% 0%,#4a3222 0%,transparent 55%),radial-gradient(140% 110% at 90% 110%,#160d08 0%,transparent 55%),linear-gradient(160deg,#3a2519,#2b1a11 60%,#231409);
+    box-shadow:0 -7px 14px -6px #000000b3,inset 0 2px 0 #ffffff21,inset 0 0 46px #00000073}
+  /* a costura do bolso: dos lados e em cima (embaixo ele está preso na capa) */
+  .bolso::before{content:"";position:absolute;inset:9px 9px 0;border:2px dashed var(--stitch);border-bottom:0;border-radius:5px 5px 0 0}
+  .bolso::after{content:"";position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-16px 0 0 -20px;background:#0000006b;
+    -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M10 27V13h12v14M8 13h16V7h-2.7v2.6h-2.6V7h-2.7v2.6h-2.6V7h-2.7v2.6H10.7V7H8zM14 27v-5a2 2 0 0 1 4 0v5M7 27h18'/></g></svg>") center/contain no-repeat;mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M10 27V13h12v14M8 13h16V7h-2.7v2.6h-2.6V7h-2.7v2.6h-2.6V7h-2.7v2.6H10.7V7H8zM14 27v-5a2 2 0 0 1 4 0v5M7 27h18'/></g></svg>") center/contain no-repeat}
+
+  /* o bloco de notas: folhas presas por argolas de metal */
+  .page-pane{background:transparent;overflow:visible}
+  .book{padding:30px 26px 26px 46px}
+  .page{width:100%;border-radius:2px 5px 5px 2px;
+    background:var(--noise),radial-gradient(130% 90% at 35% 0%,#f4e8cd 0%,#eddcb9 62%,#e4cfa7 100%);
+    box-shadow:
+      inset 0 0 50px #5a3c141c,inset 0 0 3px #5a3c1426,
+      /* a pilha de folhas embaixo da de cima, aparecendo à direita e embaixo */
+      1px 1px 0 #e2d0aa,2px 2px 0 #b9a47d,3px 3px 0 #e6d6b3,4px 4px 0 #b49e76,5px 5px 0 #e2d1ac,6px 6px 0 #ad9670,
+      7px 7px 0 #dfcca5,8px 8px 0 #a68f68,
+      0 18px 34px -10px #000000b8,0 4px 10px #00000066}
+  .spine{display:none}
+  .page-scroll{background:none;padding:28px max(40px,calc((100% - 940px)/2)) 60px max(52px,calc((100% - 940px)/2))}
+  .argolas{display:block;position:absolute;grid-area:1/3/2/4;left:0;top:30px;bottom:26px;width:66px;z-index:4;pointer-events:none}
+  /* a barra de metal onde as argolas ficam presas */
+  .argolas::before{content:"";position:absolute;left:12px;width:15px;top:8px;bottom:8px;border-radius:8px;
+    background:radial-gradient(circle at 50% 14px,#5b5246 0 2.5px,transparent 3px),radial-gradient(circle at 50% calc(100% - 14px),#5b5246 0 2.5px,transparent 3px),
+      linear-gradient(90deg,#4a4136,#a99d88 30%,#e7dece 46%,#8f8370 72%,#3e362c);
+    box-shadow:2px 3px 5px #00000080}
+  .argolas::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 66 104'><defs><linearGradient id='m' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23f6f1e6'/><stop offset='.42' stop-color='%23bdb19b'/><stop offset='.75' stop-color='%23776b58'/><stop offset='1' stop-color='%233d352b'/></linearGradient></defs><ellipse cx='56' cy='21.5' rx='4.4' ry='3.6' fill='%23231810' fill-opacity='.9'/><path d='M19 23C22 11 52 11 56 21' transform='translate(1.6 3.2)' fill='none' stroke='%23000' stroke-opacity='.32' stroke-width='4.6' stroke-linecap='round'/><path d='M19 23C22 11 52 11 56 21' fill='none' stroke='url(%23m)' stroke-width='4.4' stroke-linecap='round'/><path d='M22 19C26 12 49 12 53 18.5' fill='none' stroke='%23fff' stroke-opacity='.6' stroke-width='1.2' stroke-linecap='round'/><ellipse cx='56' cy='53.5' rx='4.4' ry='3.6' fill='%23231810' fill-opacity='.9'/><path d='M19 55C22 43 52 43 56 53' transform='translate(1.6 3.2)' fill='none' stroke='%23000' stroke-opacity='.32' stroke-width='4.6' stroke-linecap='round'/><path d='M19 55C22 43 52 43 56 53' fill='none' stroke='url(%23m)' stroke-width='4.4' stroke-linecap='round'/><path d='M22 51C26 44 49 44 53 50.5' fill='none' stroke='%23fff' stroke-opacity='.6' stroke-width='1.2' stroke-linecap='round'/><ellipse cx='56' cy='85.5' rx='4.4' ry='3.6' fill='%23231810' fill-opacity='.9'/><path d='M19 87C22 75 52 75 56 85' transform='translate(1.6 3.2)' fill='none' stroke='%23000' stroke-opacity='.32' stroke-width='4.6' stroke-linecap='round'/><path d='M19 87C22 75 52 75 56 85' fill='none' stroke='url(%23m)' stroke-width='4.4' stroke-linecap='round'/><path d='M22 83C26 76 49 76 53 82.5' fill='none' stroke='%23fff' stroke-opacity='.6' stroke-width='1.2' stroke-linecap='round'/></svg>") left 0 top 0/66px 104px no-repeat,url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 66 104'><defs><linearGradient id='m' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23f6f1e6'/><stop offset='.42' stop-color='%23bdb19b'/><stop offset='.75' stop-color='%23776b58'/><stop offset='1' stop-color='%233d352b'/></linearGradient></defs><ellipse cx='56' cy='21.5' rx='4.4' ry='3.6' fill='%23231810' fill-opacity='.9'/><path d='M19 23C22 11 52 11 56 21' transform='translate(1.6 3.2)' fill='none' stroke='%23000' stroke-opacity='.32' stroke-width='4.6' stroke-linecap='round'/><path d='M19 23C22 11 52 11 56 21' fill='none' stroke='url(%23m)' stroke-width='4.4' stroke-linecap='round'/><path d='M22 19C26 12 49 12 53 18.5' fill='none' stroke='%23fff' stroke-opacity='.6' stroke-width='1.2' stroke-linecap='round'/><ellipse cx='56' cy='53.5' rx='4.4' ry='3.6' fill='%23231810' fill-opacity='.9'/><path d='M19 55C22 43 52 43 56 53' transform='translate(1.6 3.2)' fill='none' stroke='%23000' stroke-opacity='.32' stroke-width='4.6' stroke-linecap='round'/><path d='M19 55C22 43 52 43 56 53' fill='none' stroke='url(%23m)' stroke-width='4.4' stroke-linecap='round'/><path d='M22 51C26 44 49 44 53 50.5' fill='none' stroke='%23fff' stroke-opacity='.6' stroke-width='1.2' stroke-linecap='round'/><ellipse cx='56' cy='85.5' rx='4.4' ry='3.6' fill='%23231810' fill-opacity='.9'/><path d='M19 87C22 75 52 75 56 85' transform='translate(1.6 3.2)' fill='none' stroke='%23000' stroke-opacity='.32' stroke-width='4.6' stroke-linecap='round'/><path d='M19 87C22 75 52 75 56 85' fill='none' stroke='url(%23m)' stroke-width='4.4' stroke-linecap='round'/><path d='M22 83C26 76 49 76 53 82.5' fill='none' stroke='%23fff' stroke-opacity='.6' stroke-width='1.2' stroke-linecap='round'/></svg>") left 0 bottom 92px/66px 104px no-repeat}
+  /* fechado: só aparece a capa sobre o bloco; trocando de fichário, a mesa fica vazia */
+  .app.fechado::before,.app.fechado>.sidebar,.app.fechado>.list-pane,.app.fechado>.bolso{visibility:hidden}
+  .app.trocando::after,.app.trocando>.page-pane,.app.trocando>.argolas{visibility:hidden}
+
+  /* no fichário o mapa abre na tela; na página fica o botão */
+  #book .map-wrap{display:none}
+  #book .abrir-mapa{display:flex}
+}
+/* tela estreita (notebook): a folha da direita fica menor, então "Referência" e "Lápis" mostram só o ícone,
+   para a barra de formatação caber numa linha só */
+@media (min-width:1280px) and (max-width:1460px){
+  .tb-lbl{display:none}
+  .page-scroll{padding-left:42px;padding-right:30px}
+}
+/* tela baixa (notebook, monitor com a barra do navegador): o título do menu fica menor, para sobrar lugar para os capítulos */
+@media (min-width:1280px) and (max-height:960px){
+  .brand{display:flex;align-items:center;justify-content:center;gap:8px}
+  .brand-orn{width:24px;height:24px;background-size:24px}
+  .brand h1{font-size:1rem;margin:0}
+  .brand-sub{display:none}
+  /* "Buscar" e "Anotar" lado a lado, para caber mais capítulos */
+  .side-in{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto auto minmax(0,1fr) auto;
+    gap:8px 6px;padding:10px 10px 8px}
+  .side-in>*{grid-column:1/-1}
+  .side-in>.side-search{grid-column:auto;padding:7px 9px}
+  .side-search kbd{display:none}
+  .side-search span{font-size:0}
+  .side-search:not(.side-quick) span::after{content:"Buscar";font-size:.92rem}
+  .side-quick span::after{content:"Anotar";font-size:.92rem}
+  .v-item{padding:5px 9px}
+  .cat-item{padding:5px 6px 5px 9px}
+  .views::before{margin-bottom:4px}
+  .foot-btn{padding:5px 6px}
+}
+@media (min-width:1280px){
+  /* o couro de cada campanha: as duas metades e o bolso */
+  .app.couro-marrom::before,.app.couro-marrom::after{background:var(--noiseL),radial-gradient(120% 90% at 20% 0%,#4a3222 0%,transparent 55%),radial-gradient(140% 110% at 90% 110%,#160d08 0%,transparent 55%),linear-gradient(160deg,#3a2519,#2b1a11 60%,#231409)}
+  .app.couro-marrom .bolso{background:linear-gradient(#00000014,#00000030),var(--noiseL),radial-gradient(120% 90% at 20% 0%,#4a3222 0%,transparent 55%),radial-gradient(140% 110% at 90% 110%,#160d08 0%,transparent 55%),linear-gradient(160deg,#3a2519,#2b1a11 60%,#231409)}
+  .app.couro-vinho::before,.app.couro-vinho::after{background:var(--noiseL),radial-gradient(120% 90% at 20% 0%,#5c2a24 0%,transparent 55%),radial-gradient(140% 110% at 90% 110%,#140605 0%,transparent 55%),linear-gradient(160deg,#4d1f1a,#3b1512 60%,#2b0e0b)}
+  .app.couro-vinho .bolso{background:linear-gradient(#00000014,#00000030),var(--noiseL),radial-gradient(120% 90% at 20% 0%,#5c2a24 0%,transparent 55%),radial-gradient(140% 110% at 90% 110%,#140605 0%,transparent 55%),linear-gradient(160deg,#4d1f1a,#3b1512 60%,#2b0e0b)}
+  .app.couro-verde::before,.app.couro-verde::after{background:var(--noiseL),radial-gradient(120% 90% at 20% 0%,#3a4d2c 0%,transparent 55%),radial-gradient(140% 110% at 90% 110%,#0a1107 0%,transparent 55%),linear-gradient(160deg,#2e3f25,#212e1a 60%,#172112)}
+  .app.couro-verde .bolso{background:linear-gradient(#00000014,#00000030),var(--noiseL),radial-gradient(120% 90% at 20% 0%,#3a4d2c 0%,transparent 55%),radial-gradient(140% 110% at 90% 110%,#0a1107 0%,transparent 55%),linear-gradient(160deg,#2e3f25,#212e1a 60%,#172112)}
+  .app.couro-azul::before,.app.couro-azul::after{background:var(--noiseL),radial-gradient(120% 90% at 20% 0%,#2f3f5a 0%,transparent 55%),radial-gradient(140% 110% at 90% 110%,#070b14 0%,transparent 55%),linear-gradient(160deg,#26344d,#1a253a 60%,#121a2b)}
+  .app.couro-azul .bolso{background:linear-gradient(#00000014,#00000030),var(--noiseL),radial-gradient(120% 90% at 20% 0%,#2f3f5a 0%,transparent 55%),radial-gradient(140% 110% at 90% 110%,#070b14 0%,transparent 55%),linear-gradient(160deg,#26344d,#1a253a 60%,#121a2b)}
+  .app.couro-negro::before,.app.couro-negro::after{background:var(--noiseL),radial-gradient(120% 90% at 20% 0%,#3d3935 0%,transparent 55%),radial-gradient(140% 110% at 90% 110%,#080706 0%,transparent 55%),linear-gradient(160deg,#2c2926,#1e1c1a 60%,#151413)}
+  .app.couro-negro .bolso{background:linear-gradient(#00000014,#00000030),var(--noiseL),radial-gradient(120% 90% at 20% 0%,#3d3935 0%,transparent 55%),radial-gradient(140% 110% at 90% 110%,#080706 0%,transparent 55%),linear-gradient(160deg,#2c2926,#1e1c1a 60%,#151413)}
+  /* o emblema da campanha, no alto do menu e marcado no couro do bolso */
+  .app.emb-torre .brand-orn{-webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8'><path stroke='%23000' d='M10 27V13h12v14M8 13h16V7h-2.7v2.6h-2.6V7h-2.7v2.6h-2.6V7h-2.7v2.6H10.7V7H8zM14 27v-5a2 2 0 0 1 4 0v5M7 27h18'/></g></svg>");mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8'><path stroke='%23000' d='M10 27V13h12v14M8 13h16V7h-2.7v2.6h-2.6V7h-2.7v2.6h-2.6V7h-2.7v2.6H10.7V7H8zM14 27v-5a2 2 0 0 1 4 0v5M7 27h18'/></g></svg>")}
+  .app.emb-torre .bolso::after{-webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M10 27V13h12v14M8 13h16V7h-2.7v2.6h-2.6V7h-2.7v2.6h-2.6V7h-2.7v2.6H10.7V7H8zM14 27v-5a2 2 0 0 1 4 0v5M7 27h18'/></g></svg>");mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M10 27V13h12v14M8 13h16V7h-2.7v2.6h-2.6V7h-2.7v2.6h-2.6V7h-2.7v2.6H10.7V7H8zM14 27v-5a2 2 0 0 1 4 0v5M7 27h18'/></g></svg>")}
+  .app.emb-coroa .brand-orn{-webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8'><path stroke='%23000' d='M6 23l-1.5-12 6.5 5 5-8 5 8 6.5-5L26 23zM6 27h20'/></g></svg>");mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8'><path stroke='%23000' d='M6 23l-1.5-12 6.5 5 5-8 5 8 6.5-5L26 23zM6 27h20'/></g></svg>")}
+  .app.emb-coroa .bolso::after{-webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 23l-1.5-12 6.5 5 5-8 5 8 6.5-5L26 23zM6 27h20'/></g></svg>");mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 23l-1.5-12 6.5 5 5-8 5 8 6.5-5L26 23zM6 27h20'/></g></svg>")}
+  .app.emb-espadas .brand-orn{-webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8'><path stroke='%23000' d='M24 5L11 18M8.5 15.5l5 5M11 18l-4.5 4.5M5.5 23.5l1 1M8 5l13 13M23.5 15.5l-5 5M21 18l4.5 4.5M26.5 23.5l-1 1'/></g></svg>");mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8'><path stroke='%23000' d='M24 5L11 18M8.5 15.5l5 5M11 18l-4.5 4.5M5.5 23.5l1 1M8 5l13 13M23.5 15.5l-5 5M21 18l4.5 4.5M26.5 23.5l-1 1'/></g></svg>")}
+  .app.emb-espadas .bolso::after{-webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M24 5L11 18M8.5 15.5l5 5M11 18l-4.5 4.5M5.5 23.5l1 1M8 5l13 13M23.5 15.5l-5 5M21 18l4.5 4.5M26.5 23.5l-1 1'/></g></svg>");mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M24 5L11 18M8.5 15.5l5 5M11 18l-4.5 4.5M5.5 23.5l1 1M8 5l13 13M23.5 15.5l-5 5M21 18l4.5 4.5M26.5 23.5l-1 1'/></g></svg>")}
+  .app.emb-lua .brand-orn{-webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8'><path stroke='%23000' d='M19.5 5.5A11 11 0 1 0 26.5 22 9 9 0 0 1 19.5 5.5zM25 6.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z'/></g></svg>");mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8'><path stroke='%23000' d='M19.5 5.5A11 11 0 1 0 26.5 22 9 9 0 0 1 19.5 5.5zM25 6.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z'/></g></svg>")}
+  .app.emb-lua .bolso::after{-webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M19.5 5.5A11 11 0 1 0 26.5 22 9 9 0 0 1 19.5 5.5zM25 6.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z'/></g></svg>");mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M19.5 5.5A11 11 0 1 0 26.5 22 9 9 0 0 1 19.5 5.5zM25 6.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z'/></g></svg>")}
+  .app.emb-chave .brand-orn{-webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8'><path stroke='%23000' d='M14 16a4.5 4.5 0 1 1-9 0 4.5 4.5 0 1 1 9 0zM14 16h13M23 16v4.5M26.5 16v3.5'/></g></svg>");mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8'><path stroke='%23000' d='M14 16a4.5 4.5 0 1 1-9 0 4.5 4.5 0 1 1 9 0zM14 16h13M23 16v4.5M26.5 16v3.5'/></g></svg>")}
+  .app.emb-chave .bolso::after{-webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M14 16a4.5 4.5 0 1 1-9 0 4.5 4.5 0 1 1 9 0zM14 16h13M23 16v4.5M26.5 16v3.5'/></g></svg>");mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M14 16a4.5 4.5 0 1 1-9 0 4.5 4.5 0 1 1 9 0zM14 16h13M23 16v4.5M26.5 16v3.5'/></g></svg>")}
+  .app.emb-escudo .brand-orn{-webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8'><path stroke='%23000' d='M16 4.5l10 3.8v6.9c0 6.4-4.3 10.6-10 12.8-5.7-2.2-10-6.4-10-12.8V8.3zM16 10v12M11.5 15h9'/></g></svg>");mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8'><path stroke='%23000' d='M16 4.5l10 3.8v6.9c0 6.4-4.3 10.6-10 12.8-5.7-2.2-10-6.4-10-12.8V8.3zM16 10v12M11.5 15h9'/></g></svg>")}
+  .app.emb-escudo .bolso::after{-webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M16 4.5l10 3.8v6.9c0 6.4-4.3 10.6-10 12.8-5.7-2.2-10-6.4-10-12.8V8.3zM16 10v12M11.5 15h9'/></g></svg>");mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M16 4.5l10 3.8v6.9c0 6.4-4.3 10.6-10 12.8-5.7-2.2-10-6.4-10-12.8V8.3zM16 10v12M11.5 15h9'/></g></svg>")}
+}
+
+/* tela baixa (notebook, ou monitor com a barra do navegador: até 800 px de altura): o menu aperta para os capítulos continuarem à vista */
+@media (min-width:1280px) and (max-height:800px){
+  .side-in{gap:6px;padding-top:8px}
+  .views{gap:0}
+  .views::before{margin:0 0 2px}
+  .v-item{padding:3px 9px}
+  .cat-item{padding:3px 6px 3px 9px}
+  /* os botões do rodapé numa fila só, só com o desenho (o nome aparece ao parar o mouse em cima) */
+  .side-foot{gap:4px}
+  .side-foot::before{margin:0}
+  .foot-btn,.foot-gh{flex:1 1 0;gap:0;padding:6px 0;font-size:0}
+  .foot-btn .ic{width:17px;height:17px}
+  .foot-btn .v-count{margin-left:3px}
+  .foot-gh span{display:none}
+  .foot-gh .gh-ponto{margin-left:3px}
+}
+</style>
+<script>
+// o visual escolhido neste aparelho: no clássico, o estilo do fichário já começa desligado (antes de a tela aparecer)
+try{if(localStorage.getItem('grimorio_visual')==='classico'){document.getElementById('estilo-fichario').disabled=true;document.documentElement.classList.add('classico')}}catch(e){}
+</script>
+<style>
+/* a capa do fichário (no PC): gira na lombada; por fora o couro da campanha, por dentro a página da esquerda;
+   a frente e o verso ficam afastados e as bordas de couro dão a grossura */
+.capa-livro{--meia:13px;position:absolute;z-index:30;top:0;bottom:0;left:0;width:0;transform-origin:left center;transform-style:preserve-3d;pointer-events:none}
+.capa-livro .face{position:absolute;inset:0;backface-visibility:hidden;overflow:hidden}
+.capa-livro .fora{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#ecdcbb;border-radius:0 12px 12px 0;
+  transform:translateZ(var(--meia));overflow:visible;box-shadow:inset 0 0 90px #00000066}
+/* a grossura da capa fechada (o couro empilhado embaixo e a sombra na mesa) fica numa peça à parte:
+   ao girar, só a transparência dela muda, e o navegador não precisa redesenhar o couro a cada quadro */
+.capa-livro .grossura{position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  box-shadow:0 2px 0 #1d120b,0 4px 0 #170e08,0 7px 0 #120a06,0 18px 28px #000000a6}
+.capa-livro .fora::before{content:"";position:absolute;inset:16px;z-index:1;border:2px dashed var(--stitch);border-radius:10px}
+.capa-livro .fora b{font:600 2.6rem/1.25 var(--f-disp);letter-spacing:.06em;text-align:center;text-shadow:0 1px 0 #000a,0 -1px 0 #ffffff12}
+.capa-livro .fora i{font:italic 1.3rem var(--f-accent);color:#b6924f}
+.capa-livro .emblema{width:62px;height:62px;background:center/62px no-repeat}
+.capa-livro .dentro{border-radius:12px 0 0 12px;transform:rotateY(180deg) translateZ(var(--meia));outline:2px dashed var(--stitch);outline-offset:-8px}
+/* a perspectiva aumenta um pouco o que está por dentro da capa; a cópia do menu diminui na mesma medida,
+   para coincidir com o menu de verdade quando a capa termina de abrir */
+.capa-livro .dentro-tudo{position:absolute;inset:0;transform-origin:100% 50%;transform:scale(.99594)}
+.capa-livro .luz{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+/* enquanto a capa está fechada ou girando, um toque nela não chega à página que está por baixo */
+.app.fechado>.page-pane,.app.trocando>.page-pane{pointer-events:none}
+.capa-livro .borda{backface-visibility:visible;border-radius:0;overflow:hidden}
+.capa-livro .borda-lado{left:calc(100% - var(--meia));right:auto;width:calc(2 * var(--meia));transform:rotateY(90deg)}
+.capa-livro .borda-cima,.capa-livro .borda-baixo{right:0;height:calc(2 * var(--meia));transform:rotateX(90deg)}
+.capa-livro .borda-cima{top:calc(-1 * var(--meia));bottom:auto}
+.capa-livro .borda-baixo{top:auto;bottom:calc(-1 * var(--meia))}
+.capa-livro.couro-marrom .borda-lado{background:linear-gradient(90deg,#000000b0,#00000040 35%,#ffffff12 55%,#00000066),var(--noiseL),radial-gradient(120% 90% at 20% 0%,#4a3222 0%,transparent 55%),radial-gradient(140% 110% at 90% 110%,#160d08 0%,transparent 55%),linear-gradient(160deg,#3a2519,#2b1a11 60%,#231409)}
+.capa-livro.couro-marrom .borda-cima,.capa-livro.couro-marrom .borda-baixo{background:linear-gradient(180deg,#000000b0,#00000040 35%,#ffffff12 55%,#00000066),var(--noiseL),radial-gradient(120% 90% at 20% 0%,#4a3222 0%,transparent 55%),radial-gradient(140% 110% at 90% 110%,#160d08 0%,transparent 55%),linear-gradient(160deg,#3a2519,#2b1a11 60%,#231409)}
+.capa-livro.couro-vinho .borda-lado{background:linear-gradient(90deg,#000000b0,#00000040 35%,#ffffff12 55%,#00000066),var(--noiseL),radial-gradient(120% 90% at 20% 0%,#5c2a24 0%,transparent 55%),radial-gradient(140% 110% at 90% 110%,#140605 0%,transparent 55%),linear-gradient(160deg,#4d1f1a,#3b1512 60%,#2b0e0b)}
+.capa-livro.couro-vinho .borda-cima,.capa-livro.couro-vinho .borda-baixo{background:linear-gradient(180deg,#000000b0,#00000040 35%,#ffffff12 55%,#00000066),var(--noiseL),radial-gradient(120% 90% at 20% 0%,#5c2a24 0%,transparent 55%),radial-gradient(140% 110% at 90% 110%,#140605 0%,transparent 55%),linear-gradient(160deg,#4d1f1a,#3b1512 60%,#2b0e0b)}
+.capa-livro.couro-verde .borda-lado{background:linear-gradient(90deg,#000000b0,#00000040 35%,#ffffff12 55%,#00000066),var(--noiseL),radial-gradient(120% 90% at 20% 0%,#3a4d2c 0%,transparent 55%),radial-gradient(140% 110% at 90% 110%,#0a1107 0%,transparent 55%),linear-gradient(160deg,#2e3f25,#212e1a 60%,#172112)}
+.capa-livro.couro-verde .borda-cima,.capa-livro.couro-verde .borda-baixo{background:linear-gradient(180deg,#000000b0,#00000040 35%,#ffffff12 55%,#00000066),var(--noiseL),radial-gradient(120% 90% at 20% 0%,#3a4d2c 0%,transparent 55%),radial-gradient(140% 110% at 90% 110%,#0a1107 0%,transparent 55%),linear-gradient(160deg,#2e3f25,#212e1a 60%,#172112)}
+.capa-livro.couro-azul .borda-lado{background:linear-gradient(90deg,#000000b0,#00000040 35%,#ffffff12 55%,#00000066),var(--noiseL),radial-gradient(120% 90% at 20% 0%,#2f3f5a 0%,transparent 55%),radial-gradient(140% 110% at 90% 110%,#070b14 0%,transparent 55%),linear-gradient(160deg,#26344d,#1a253a 60%,#121a2b)}
+.capa-livro.couro-azul .borda-cima,.capa-livro.couro-azul .borda-baixo{background:linear-gradient(180deg,#000000b0,#00000040 35%,#ffffff12 55%,#00000066),var(--noiseL),radial-gradient(120% 90% at 20% 0%,#2f3f5a 0%,transparent 55%),radial-gradient(140% 110% at 90% 110%,#070b14 0%,transparent 55%),linear-gradient(160deg,#26344d,#1a253a 60%,#121a2b)}
+.capa-livro.couro-negro .borda-lado{background:linear-gradient(90deg,#000000b0,#00000040 35%,#ffffff12 55%,#00000066),var(--noiseL),radial-gradient(120% 90% at 20% 0%,#3d3935 0%,transparent 55%),radial-gradient(140% 110% at 90% 110%,#080706 0%,transparent 55%),linear-gradient(160deg,#2c2926,#1e1c1a 60%,#151413)}
+.capa-livro.couro-negro .borda-cima,.capa-livro.couro-negro .borda-baixo{background:linear-gradient(180deg,#000000b0,#00000040 35%,#ffffff12 55%,#00000066),var(--noiseL),radial-gradient(120% 90% at 20% 0%,#3d3935 0%,transparent 55%),radial-gradient(140% 110% at 90% 110%,#080706 0%,transparent 55%),linear-gradient(160deg,#2c2926,#1e1c1a 60%,#151413)}
+
+/* o mapa em rolo de papel (no PC): na página, o rolo amarrado com barbante; aberto, a folha queimada na tela */
+.abrir-mapa{display:none;align-items:center;gap:20px;width:100%;margin:6px 0 20px;padding:12px 22px 12px 8px;text-align:left;
+  border:0;border-radius:10px;background:transparent;color:var(--ink)}
+.abrir-mapa:hover{background:#8c6b3f14}
+.abrir-mapa b{display:block;font:500 1.3rem var(--f-body);color:#33250f}
+.abrir-mapa i{display:block;font:italic 1rem var(--f-accent);color:var(--ink-faint)}
+.rolo-icone{flex:none;width:250px;height:96px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 100'><defs><linearGradient id='m' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%2324130a'/><stop offset='.16' stop-color='%236b4021'/><stop offset='.36' stop-color='%23b07a45'/><stop offset='.5' stop-color='%238c5b2f'/><stop offset='.78' stop-color='%234a2b13'/><stop offset='1' stop-color='%231c0f06'/></linearGradient><radialGradient id='b' cx='.36' cy='.3' r='.78'><stop offset='0' stop-color='%23d29c6b'/><stop offset='.32' stop-color='%2394612f'/><stop offset='.78' stop-color='%2341240f'/><stop offset='1' stop-color='%231c0f06'/></radialGradient></defs><linearGradient id='p' x1='0' y1='0' x2='0' y2='1'><stop offset='0.0' stop-color='%233d2a16'/><stop offset='0.1' stop-color='%238f7049'/><stop offset='0.26' stop-color='%23c9ad80'/><stop offset='0.38' stop-color='%23ecd9b2'/><stop offset='0.52' stop-color='%23d2b688'/><stop offset='0.72' stop-color='%23a78860'/><stop offset='0.9' stop-color='%236b5134'/><stop offset='1.0' stop-color='%2336240f'/></linearGradient><filter id='d' x='-5%25' y='-40%25' width='110%25' height='180%25'><feTurbulence type='fractalNoise' baseFrequency='0.035 0.25' numOctaves='3' seed='4' result='n'/><feDisplacementMap in='SourceGraphic' in2='n' scale='7' xChannelSelector='R' yChannelSelector='G'/></filter><ellipse cx='130' cy='77' rx='114' ry='5' fill='%23000' fill-opacity='.3'/><rect x='40' y='26' width='180' height='44' rx='4' fill='url(%23p)'/><path d='M40 57.5C76 56.4 103 58.6 130 57.2S184 56.4 220 58' fill='none' stroke='%232a1508' stroke-width='1.6' stroke-opacity='.6' filter='url(%23d)'/><path d='M40 55.8C76 54.7 103 56.9 130 55.5S184 54.7 220 56.3' fill='none' stroke='%23fff3d6' stroke-width='1' stroke-opacity='.32' filter='url(%23d)'/><g transform='translate(13.60 24.53) scale(0.7333)'><rect x='20' y='25' width='13' height='14' fill='url(%23m)'/><rect x='16.5' y='21.5' width='5' height='21' rx='2.5' fill='url(%23m)'/><path d='M18 32C18 20.5 12.5 17 7.5 18.6C2.6 20.2 1 26 1 32S2.6 43.8 7.5 45.4C12.5 47 18 43.5 18 32Z' fill='url(%23b)'/><ellipse cx='7.4' cy='25.6' rx='2.6' ry='3.8' fill='%23fff1d6' fill-opacity='.22'/><rect x='30.5' y='.5' width='9' height='63' rx='4.5' fill='url(%23m)' stroke='%23160a03' stroke-opacity='.55'/><rect x='32.5' y='4' width='1.6' height='56' rx='.8' fill='%23f3c993' fill-opacity='.28'/></g><g transform='translate(217.07 24.53) scale(0.7333)'><g transform='translate(40 0) scale(-1 1)'><rect x='20' y='25' width='13' height='14' fill='url(%23m)'/><rect x='16.5' y='21.5' width='5' height='21' rx='2.5' fill='url(%23m)'/><path d='M18 32C18 20.5 12.5 17 7.5 18.6C2.6 20.2 1 26 1 32S2.6 43.8 7.5 45.4C12.5 47 18 43.5 18 32Z' fill='url(%23b)'/><ellipse cx='7.4' cy='25.6' rx='2.6' ry='3.8' fill='%23fff1d6' fill-opacity='.22'/><rect x='30.5' y='.5' width='9' height='63' rx='4.5' fill='url(%23m)' stroke='%23160a03' stroke-opacity='.55'/><rect x='32.5' y='4' width='1.6' height='56' rx='.8' fill='%23f3c993' fill-opacity='.28'/></g></g><svg x='102.87' y='23.07' width='54.27' height='76.27' viewBox='0 0 70 116' preserveAspectRatio='none'><path d='M23 1 C21 22 21 54 23 76' fill='none' stroke='%236e2a12' stroke-width='5.6000000000000005' stroke-linecap='round'/><path d='M23 1 C21 22 21 54 23 76' fill='none' stroke='%23c4612c' stroke-width='4.4' stroke-linecap='round'/><path d='M23 1 C21 22 21 54 23 76' fill='none' stroke='%23f2a46e' stroke-width='1.41' stroke-dasharray='2 2.6' stroke-linecap='round'/><path d='M35 1 C33 22 33 54 35 76' fill='none' stroke='%236e2a12' stroke-width='5.6000000000000005' stroke-linecap='round'/><path d='M35 1 C33 22 33 54 35 76' fill='none' stroke='%23c4612c' stroke-width='4.4' stroke-linecap='round'/><path d='M35 1 C33 22 33 54 35 76' fill='none' stroke='%23f2a46e' stroke-width='1.41' stroke-dasharray='2 2.6' stroke-linecap='round'/><path d='M47 1 C45 22 45 54 47 76' fill='none' stroke='%236e2a12' stroke-width='5.6000000000000005' stroke-linecap='round'/><path d='M47 1 C45 22 45 54 47 76' fill='none' stroke='%23c4612c' stroke-width='4.4' stroke-linecap='round'/><path d='M47 1 C45 22 45 54 47 76' fill='none' stroke='%23f2a46e' stroke-width='1.41' stroke-dasharray='2 2.6' stroke-linecap='round'/><path d='M34 38 C14 22 8 52 31 44' fill='none' stroke='%236e2a12' stroke-width='4.6' stroke-linecap='round'/><path d='M34 38 C14 22 8 52 31 44' fill='none' stroke='%23c4612c' stroke-width='3.4' stroke-linecap='round'/><path d='M34 38 C14 22 8 52 31 44' fill='none' stroke='%23f2a46e' stroke-width='1.10' stroke-dasharray='2 2.6' stroke-linecap='round'/><path d='M37 38 C57 22 63 52 40 44' fill='none' stroke='%236e2a12' stroke-width='4.6' stroke-linecap='round'/><path d='M37 38 C57 22 63 52 40 44' fill='none' stroke='%23c4612c' stroke-width='3.4' stroke-linecap='round'/><path d='M37 38 C57 22 63 52 40 44' fill='none' stroke='%23f2a46e' stroke-width='1.10' stroke-dasharray='2 2.6' stroke-linecap='round'/><path d='M33 44 C29 64 25 90 16 114' fill='none' stroke='%236e2a12' stroke-width='4.4' stroke-linecap='round'/><path d='M33 44 C29 64 25 90 16 114' fill='none' stroke='%23c4612c' stroke-width='3.2' stroke-linecap='round'/><path d='M33 44 C29 64 25 90 16 114' fill='none' stroke='%23f2a46e' stroke-width='1.10' stroke-dasharray='2 2.6' stroke-linecap='round'/><path d='M38 44 C43 64 48 88 58 112' fill='none' stroke='%236e2a12' stroke-width='4.4' stroke-linecap='round'/><path d='M38 44 C43 64 48 88 58 112' fill='none' stroke='%23c4612c' stroke-width='3.2' stroke-linecap='round'/><path d='M38 44 C43 64 48 88 58 112' fill='none' stroke='%23f2a46e' stroke-width='1.10' stroke-dasharray='2 2.6' stroke-linecap='round'/><ellipse cx='35.5' cy='40' rx='7' ry='6' fill='%23b0522a' stroke='%236e2a12' stroke-width='1.2'/></svg></svg>") center/contain no-repeat}
+.abrir-mapa.mapa-fora .rolo-icone{visibility:hidden}   /* com o mapa aberto, o rolo da página é o que está na tela */
+/* a tela do mapa aberto: o fundo escurece (mais nas beiradas) e o pergaminho fica no meio */
+.mapa-aberto{position:fixed;inset:0;z-index:44;display:flex;align-items:center;justify-content:center;padding:24px}
+.mapa-fundo{position:absolute;inset:0;background:radial-gradient(ellipse 75% 70% at 50% 46%,#140b06b8,#0a0502eb)}
+.pergaminho{position:relative;display:block;width:min(1400px,94vw);transition:transform .35s cubic-bezier(.25,.8,.3,1)}
+/* com o painel do pino aberto, o papel anda para a esquerda e sai de baixo dele */
+.mapa-aberto:has(.ref-panel.open) .pergaminho{transform:translateX(var(--desvio,0px))}
+/* a sombra do papel (cresce junto com o papel que desenrola) */
+.sombra-papel{position:absolute;left:4%;right:4%;top:16px;bottom:20px;border-radius:40px;transform-origin:50% 0;
+  box-shadow:0 30px 60px 6px #000000a6,0 10px 22px #00000066}
+/* o papel aparece de cima para baixo: a janela desce e o papel dentro dela fica parado */
+.revela{position:relative;overflow:hidden}
+/* as camadas que se mexem ficam prontas na placa de vídeo enquanto o mapa está aberto (enrolar começa sem engasgo) */
+.revela,.revela-dentro,.sombra-papel,.rolo-papel{will-change:transform}
+/* as margens crescem com o papel: num papel grande a beira queimada também é maior */
+.folha-mapa{position:relative;margin:0;padding:max(38px,4.6%) max(54px,5%) max(50px,5%);display:grid;
+  grid-template-columns:minmax(0,auto) minmax(0,1fr) auto;
+  grid-template-areas:"ferramentas ferramentas enrolar" "mapa mapa mapa" "titulo dica dica";
+  align-items:center;column-gap:20px;row-gap:10px;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 700' preserveAspectRatio='none'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23d9c59f'/><stop offset='.5' stop-color='%23cfb78c'/><stop offset='1' stop-color='%23c3a87b'/></linearGradient><radialGradient id='luz' cx='.5' cy='.5' r='.62'><stop offset='0' stop-color='%23f3e6c6' stop-opacity='.72'/><stop offset='1' stop-color='%23f3e6c6' stop-opacity='0'/></radialGradient><radialGradient id='mancha'><stop offset='0' stop-color='%236b4a26' stop-opacity='.2'/><stop offset='1' stop-color='%236b4a26' stop-opacity='0'/></radialGradient><radialGradient id='queimado'><stop offset='0' stop-color='%234a2207' stop-opacity='.42'/><stop offset='1' stop-color='%234a2207' stop-opacity='0'/></radialGradient><clipPath id='folha'><rect x='24' y='24' width='952' height='652'/></clipPath><filter id='papel' filterUnits='userSpaceOnUse' x='0' y='0' width='1000' height='700'><feTurbulence type='fractalNoise' baseFrequency='0.022' numOctaves='4' seed='7' result='n'/><feDisplacementMap in='SourceGraphic' in2='n' scale='34' xChannelSelector='R' yChannelSelector='G' result='forma'/><feTurbulence type='fractalNoise' baseFrequency='0.012 0.018' numOctaves='3' seed='5' result='t'/><feColorMatrix in='t' values='0 0 0 0 .42 0 0 0 0 .27 0 0 0 0 .10 0 0 0 -.56 .34' result='manchas'/><feComposite in='manchas' in2='forma' operator='atop' result='p1'/><feGaussianBlur in='forma' stdDeviation='16' result='b1'/><feComposite in='forma' in2='b1' operator='out' result='f1'/><feFlood flood-color='%237a3d12' flood-opacity='.75'/><feComposite in2='f1' operator='in' result='c1'/><feGaussianBlur in='forma' stdDeviation='5' result='b2'/><feComposite in='forma' in2='b2' operator='out' result='f2'/><feFlood flood-color='%233d1a06' flood-opacity='.95'/><feComposite in2='f2' operator='in' result='c2'/><feGaussianBlur in='forma' stdDeviation='1.3' result='b3'/><feComposite in='forma' in2='b3' operator='out' result='f3'/><feComponentTransfer in='f3' result='f3b'><feFuncA type='linear' slope='2.2'/></feComponentTransfer><feFlood flood-color='%230e0602'/><feComposite in2='f3b' operator='in' result='c3'/><feMerge><feMergeNode in='p1'/><feMergeNode in='c1'/><feMergeNode in='c2'/><feMergeNode in='c3'/></feMerge></filter></defs><g filter='url(%23papel)'><g clip-path='url(%23folha)'><rect x='24' y='24' width='952' height='652' fill='url(%23g)'/><rect x='24' y='24' width='952' height='652' fill='url(%23luz)'/><ellipse cx='300' cy='280' rx='220' ry='112' fill='url(%23mancha)'/><ellipse cx='720' cy='462' rx='180' ry='84' fill='url(%23mancha)'/><ellipse cx='40' cy='250' rx='70' ry='100' fill='url(%23queimado)'/><ellipse cx='962' cy='470' rx='66' ry='110' fill='url(%23queimado)'/><ellipse cx='610' cy='674' rx='130' ry='50' fill='url(%23queimado)'/><ellipse cx='260' cy='26' rx='120' ry='44' fill='url(%23queimado)'/><ellipse cx='820' cy='36' rx='90' ry='38' fill='url(%23queimado)'/></g></g></svg>") center/100% 100% no-repeat}
+/* no papel: em cima as ferramentas e o botão de enrolar; embaixo do mapa, o título (como a legenda dos mapas antigos) e a dica */
+.folha-mapa .mapa-topo,.folha-mapa .map-wrap{display:contents}
+.mapa-topo b{grid-area:titulo;min-width:0;padding-left:40px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  font:italic 1.4rem/1.5 var(--f-accent);color:#3a2414;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><g fill='none' stroke='%233a2414'><circle cx='20' cy='20' r='13.5' stroke-opacity='.75'/><circle cx='20' cy='20' r='10' stroke-opacity='.4'/></g><g stroke='%233a2414' stroke-width='1.1' stroke-opacity='.7'><path d='M9.4 9.4L30.6 30.6M30.6 9.4L9.4 30.6'/></g><path d='M20 1.5L23 17L20 20L17 17Z' fill='%237d2b23'/><path d='M20 1.5L20 20L17 17Z' fill='%234a140f'/><path d='M20 38.5L23 23L20 20L17 23Z' fill='%233a2414'/><path d='M1.5 20L17 17L20 20L17 23Z' fill='%233a2414'/><path d='M38.5 20L23 17L20 20L23 23Z' fill='%233a2414'/><circle cx='20' cy='20' r='1.8' fill='%23e9d9b6' stroke='%233a2414' stroke-width='.8'/></svg>") left center/30px 30px no-repeat}
+.enrolar-mapa{grid-area:enrolar;justify-self:end;display:inline-flex;align-items:center;gap:8px;padding:5px 8px 5px 14px;border-radius:999px;
+  background:transparent;border:1px solid #5a3d1f80;color:#3a2414;font:italic 1rem var(--f-accent);white-space:nowrap}
+.enrolar-mapa:hover{background:#5a3d1f1a;border-color:#5a3d1f}
+.enrolar-mapa kbd{font:600 .66rem var(--f-disp);letter-spacing:.06em;padding:2px 6px;border-radius:5px;border:1px solid #5a3d1f59;color:#5a3d1f}
+/* a barra do mapa fica numa linha só: se faltar lugar (notebook), a régua da grossura do traço encolhe */
+.folha-mapa .map-tools{grid-area:ferramentas;min-width:0;flex-wrap:nowrap;margin:0;padding:0;border:0;background:none}
+.folha-mapa .size-l{flex:0 1 auto;min-width:0}
+.folha-mapa .size-l input[type=range]{width:86px;min-width:36px;flex:0 1 86px}
+.folha-mapa .map-hint{grid-area:dica;justify-self:end;max-width:100%;margin:0;padding:0;white-space:nowrap;font-size:.9rem}
+.folha-mapa .map-hint span{overflow:hidden;text-overflow:ellipsis}
+/* o mapa desenhado no papel: sem caixa, com a moldura de duas linhas dos mapas antigos */
+.folha-mapa .map-stage{grid-area:mapa;border-radius:1px;background:transparent;border:1.5px solid #3b2714bf;
+  outline:1px solid #3b27148c;outline-offset:4px;box-shadow:none}
+/* a imagem e as rotas se misturam com o papel, como tinta: as cores ficam e o papel aparece por baixo */
+.folha-mapa .map-world{mix-blend-mode:multiply}
+.folha-mapa #mapImg{filter:sepia(.16) saturate(.92) brightness(1.05)}
+.folha-mapa .map-stage.blank .map-world{background:repeating-linear-gradient(0deg,transparent 0 39px,#6b4a2224 39px 40px),
+  repeating-linear-gradient(90deg,transparent 0 39px,#6b4a2224 39px 40px)}
+/* as beiradas do mapa escurecem um pouco, como papel velho (por cima do mapa e embaixo dos pinos) */
+.folha-mapa .map-stage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;box-shadow:inset 0 0 46px #4a2c0e59}
+.folha-mapa .map-pins{z-index:2}
+.folha-mapa .map-hit{z-index:3}
+/* os pinos no papel parecem selos de cera, com brilho em cima */
+.folha-mapa .mp-badge{border-color:#f4e7c9;box-shadow:0 1px 0 #00000040,0 3px 8px #00000073,inset 0 -2px 3px #0000004d;
+  background:radial-gradient(circle at 34% 28%,color-mix(in srgb,var(--pc),#fff 32%) 0,var(--pc) 48%,color-mix(in srgb,var(--pc),#000 38%) 100%)}
+.folha-mapa .mp-tail{border-top-color:color-mix(in srgb,var(--pc),#000 25%)}
+.folha-mapa .mp-label{background:#f5e9cdeb;color:#2e1f0f;box-shadow:0 2px 5px #00000040}
+.folha-mapa .map-zoomctl{background:#f3e7cbd9;border-color:#5a3d1f59}
+/* o rolo que desenrola o papel: o corpo de papel enrolado e, nas pontas, um disco, uma haste e um botão de madeira */
+.rolo-papel{position:absolute;left:1.6%;right:1.6%;top:0;height:60px;margin-top:-30px;z-index:3;pointer-events:none}
+.rolo-corpo{position:absolute;inset:0;border-radius:5px;box-shadow:0 14px 18px -8px #000000c4;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 60' preserveAspectRatio='none'><filter id='d' x='-5%25' y='-40%25' width='110%25' height='180%25'><feTurbulence type='fractalNoise' baseFrequency='0.035 0.25' numOctaves='3' seed='4' result='n'/><feDisplacementMap in='SourceGraphic' in2='n' scale='7' xChannelSelector='R' yChannelSelector='G'/></filter><path d='M0 43C200 40 350 46 500 42S800 40 1000 44' fill='none' stroke='%232a1508' stroke-width='2.4' stroke-opacity='.65' filter='url(%23d)'/><path d='M0 40.6C200 37.6 350 43.6 500 39.6S800 37.6 1000 41.6' fill='none' stroke='%23fff3d6' stroke-width='1.3' stroke-opacity='.32' filter='url(%23d)'/></svg>") center/100% 100% no-repeat,linear-gradient(90deg,#2a150838,#2a150800 5%,#2a150800 95%,#2a150838),var(--noise),
+    linear-gradient(180deg,#3d2a16 0%,#8f7049 10%,#c9ad80 26%,#ecd9b2 38%,#d2b688 52%,#a78860 72%,#6b5134 90%,#36240f 100%)}
+.rolo-ponta{position:absolute;top:-2px;bottom:-2px;width:40px}
+.rolo-ponta.esq{left:-36px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 64'><defs><linearGradient id='m' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%2324130a'/><stop offset='.16' stop-color='%236b4021'/><stop offset='.36' stop-color='%23b07a45'/><stop offset='.5' stop-color='%238c5b2f'/><stop offset='.78' stop-color='%234a2b13'/><stop offset='1' stop-color='%231c0f06'/></linearGradient><radialGradient id='b' cx='.36' cy='.3' r='.78'><stop offset='0' stop-color='%23d29c6b'/><stop offset='.32' stop-color='%2394612f'/><stop offset='.78' stop-color='%2341240f'/><stop offset='1' stop-color='%231c0f06'/></radialGradient></defs><rect x='20' y='25' width='13' height='14' fill='url(%23m)'/><rect x='16.5' y='21.5' width='5' height='21' rx='2.5' fill='url(%23m)'/><path d='M18 32C18 20.5 12.5 17 7.5 18.6C2.6 20.2 1 26 1 32S2.6 43.8 7.5 45.4C12.5 47 18 43.5 18 32Z' fill='url(%23b)'/><ellipse cx='7.4' cy='25.6' rx='2.6' ry='3.8' fill='%23fff1d6' fill-opacity='.22'/><rect x='30.5' y='.5' width='9' height='63' rx='4.5' fill='url(%23m)' stroke='%23160a03' stroke-opacity='.55'/><rect x='32.5' y='4' width='1.6' height='56' rx='.8' fill='%23f3c993' fill-opacity='.28'/></svg>") center/100% 100% no-repeat}
+.rolo-ponta.dir{right:-36px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 64'><defs><linearGradient id='m' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%2324130a'/><stop offset='.16' stop-color='%236b4021'/><stop offset='.36' stop-color='%23b07a45'/><stop offset='.5' stop-color='%238c5b2f'/><stop offset='.78' stop-color='%234a2b13'/><stop offset='1' stop-color='%231c0f06'/></linearGradient><radialGradient id='b' cx='.36' cy='.3' r='.78'><stop offset='0' stop-color='%23d29c6b'/><stop offset='.32' stop-color='%2394612f'/><stop offset='.78' stop-color='%2341240f'/><stop offset='1' stop-color='%231c0f06'/></radialGradient></defs><g transform='translate(40 0) scale(-1 1)'><rect x='20' y='25' width='13' height='14' fill='url(%23m)'/><rect x='16.5' y='21.5' width='5' height='21' rx='2.5' fill='url(%23m)'/><path d='M18 32C18 20.5 12.5 17 7.5 18.6C2.6 20.2 1 26 1 32S2.6 43.8 7.5 45.4C12.5 47 18 43.5 18 32Z' fill='url(%23b)'/><ellipse cx='7.4' cy='25.6' rx='2.6' ry='3.8' fill='%23fff1d6' fill-opacity='.22'/><rect x='30.5' y='.5' width='9' height='63' rx='4.5' fill='url(%23m)' stroke='%23160a03' stroke-opacity='.55'/><rect x='32.5' y='4' width='1.6' height='56' rx='.8' fill='%23f3c993' fill-opacity='.28'/></g></svg>") center/100% 100% no-repeat}
+.rolo-corpo,.rolo-ponta{will-change:transform}
+/* a curva do papel entrando no rolo: uma sombra logo acima dele */
+.rolo-papel .curva{position:absolute;left:2%;right:2%;bottom:100%;height:22px;margin-bottom:-6px;
+  background:linear-gradient(180deg,#3a1d0800,#3a1d0838 70%,#2a14055c)}
+.barbante{position:absolute;left:50%;top:-4px;width:74px;margin-left:-37px;height:calc(100% + 44px);background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 116' preserveAspectRatio='none'><path d='M23 1 C21 22 21 54 23 76' fill='none' stroke='%236e2a12' stroke-width='5.6000000000000005' stroke-linecap='round'/><path d='M23 1 C21 22 21 54 23 76' fill='none' stroke='%23c4612c' stroke-width='4.4' stroke-linecap='round'/><path d='M23 1 C21 22 21 54 23 76' fill='none' stroke='%23f2a46e' stroke-width='1.41' stroke-dasharray='2 2.6' stroke-linecap='round'/><path d='M35 1 C33 22 33 54 35 76' fill='none' stroke='%236e2a12' stroke-width='5.6000000000000005' stroke-linecap='round'/><path d='M35 1 C33 22 33 54 35 76' fill='none' stroke='%23c4612c' stroke-width='4.4' stroke-linecap='round'/><path d='M35 1 C33 22 33 54 35 76' fill='none' stroke='%23f2a46e' stroke-width='1.41' stroke-dasharray='2 2.6' stroke-linecap='round'/><path d='M47 1 C45 22 45 54 47 76' fill='none' stroke='%236e2a12' stroke-width='5.6000000000000005' stroke-linecap='round'/><path d='M47 1 C45 22 45 54 47 76' fill='none' stroke='%23c4612c' stroke-width='4.4' stroke-linecap='round'/><path d='M47 1 C45 22 45 54 47 76' fill='none' stroke='%23f2a46e' stroke-width='1.41' stroke-dasharray='2 2.6' stroke-linecap='round'/><path d='M34 38 C14 22 8 52 31 44' fill='none' stroke='%236e2a12' stroke-width='4.6' stroke-linecap='round'/><path d='M34 38 C14 22 8 52 31 44' fill='none' stroke='%23c4612c' stroke-width='3.4' stroke-linecap='round'/><path d='M34 38 C14 22 8 52 31 44' fill='none' stroke='%23f2a46e' stroke-width='1.10' stroke-dasharray='2 2.6' stroke-linecap='round'/><path d='M37 38 C57 22 63 52 40 44' fill='none' stroke='%236e2a12' stroke-width='4.6' stroke-linecap='round'/><path d='M37 38 C57 22 63 52 40 44' fill='none' stroke='%23c4612c' stroke-width='3.4' stroke-linecap='round'/><path d='M37 38 C57 22 63 52 40 44' fill='none' stroke='%23f2a46e' stroke-width='1.10' stroke-dasharray='2 2.6' stroke-linecap='round'/><path d='M33 44 C29 64 25 90 16 114' fill='none' stroke='%236e2a12' stroke-width='4.4' stroke-linecap='round'/><path d='M33 44 C29 64 25 90 16 114' fill='none' stroke='%23c4612c' stroke-width='3.2' stroke-linecap='round'/><path d='M33 44 C29 64 25 90 16 114' fill='none' stroke='%23f2a46e' stroke-width='1.10' stroke-dasharray='2 2.6' stroke-linecap='round'/><path d='M38 44 C43 64 48 88 58 112' fill='none' stroke='%236e2a12' stroke-width='4.4' stroke-linecap='round'/><path d='M38 44 C43 64 48 88 58 112' fill='none' stroke='%23c4612c' stroke-width='3.2' stroke-linecap='round'/><path d='M38 44 C43 64 48 88 58 112' fill='none' stroke='%23f2a46e' stroke-width='1.10' stroke-dasharray='2 2.6' stroke-linecap='round'/><ellipse cx='35.5' cy='40' rx='7' ry='6' fill='%23b0522a' stroke='%236e2a12' stroke-width='1.2'/></svg>") center top/100% 100% no-repeat}
 </style>
 </head>
 <body>
+<div class="capa-celular" id="capaCelular" hidden><span class="emblema"></span><b>Grimório<br>de Aventuras</b><i></i></div>
 <header class="topbar">
   <button class="icon-btn" id="tbMenu" aria-label="Abrir menu">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -1057,7 +1590,8 @@ img.note-img{
 </header>
 <div class="scrim" id="sideScrim"></div>
 
-<div class="app">
+<div class="app fechado">
+  <div class="bolso" aria-hidden="true"></div><div class="argolas" aria-hidden="true"></div>
   <aside class="sidebar" id="sidebar">
     <div class="side-in">
       <div class="brand">
@@ -1067,7 +1601,7 @@ img.note-img{
       </div>
       <div class="nb-row">
         <select id="nbSelect" aria-label="Campanha"></select>
-        <button class="icon-btn" id="nbGear" title="Opções da campanha">
+        <button class="icon-btn" id="nbGear" title="Opções">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.1"/><path d="M12 2.8v2.7M12 18.5v2.7M2.8 12h2.7M18.5 12h2.7M5.5 5.5l1.9 1.9M16.6 16.6l1.9 1.9M18.5 5.5l-1.9 1.9M7.4 16.6l-1.9 1.9"/></svg>
         </button>
       </div>
@@ -1236,6 +1770,7 @@ const I={
  alignC:'<path d="M4 6.5h16M7 12h10M4 17.5h16"/>',
  alignR:'<path d="M4 6.5h16M10 12h10M4 17.5h16"/>',
  pen:'<path d="m4 20 1-4L16.3 4.7a1.9 1.9 0 0 1 2.7 2.7L7.7 18.7ZM13.5 7.5l2.7 2.7"/>',
+ lapis:'<path d="M15.5 3.5l3 3L9 16H6v-3z"/><path d="M13.3 5.7l3 3"/><path d="M4 20.6c1.5-1.1 3 .9 4.5-.2s3 .9 4.5-.2 3 .9 4.5-.2"/>',
  eraser:'<path d="m5 14.5 6 6h8.5M5 14.5 13.6 6a2 2 0 0 1 2.8 0l2.8 2.8a2 2 0 0 1 0 2.8l-6.2 6.2M8.8 10.8l5.6 5.6"/>',
  textT:'<path d="M5.5 6.8V4.5h13v2.3M12 4.5v15M9.5 19.5h5"/>',
  arrowNE:'<path d="M6 18 17.5 6.5M9.5 6h8.5v8.5"/>',
@@ -2133,7 +2668,7 @@ function migrate(d){
 
 /* ===================== conteúdo inicial ===================== */
 // versão do grimório (aparece no fim da Ajuda)
-const VERSAO='1.1';
+const VERSAO='2.0';
 function helpHTML(){
  const ref=(k,label)=>'<span class="wiki-ref" data-ref="'+k+'" contenteditable="false">'+label+'</span>';
  return '<p>Este é o seu caderno de campanha: rápido para escrever durante a sessão, organizado para consultar anos depois. Tudo é salvo automaticamente neste dispositivo.</p>'
@@ -2189,6 +2724,13 @@ function helpHTML(){
   +'<p>Para conectar um aparelho, toque em <b>Usar em vários aparelhos</b>, no rodapé da capa, e informe o repositório (<b>usuario/grimorio-dados</b>), a chave de acesso e um nome para o aparelho. O pontinho no botão mostra como está: verde, tudo enviado; amarelo, sincronizando; vermelho, algo deu errado (toque para ver).</p>'
   +'<p>A chave se cria no GitHub, em <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens</b>: só o repositório <b>grimorio-dados</b>, com <b>Contents: Read and write</b>. Use uma chave para cada aparelho: se perder o celular, apague só a dele.</p>'
   +'<p>Se a mesma página mudar em dois aparelhos antes de sincronizar, a editada por último fica e a outra vira uma cópia <i>(versão das HH:MM)</i> com a tag <b>#conflito</b>: junte as duas com <b>Juntar com outra página…</b>. E cada sincronização fica guardada no histórico do repositório, de onde dá para recuperar uma versão antiga.</p>'
+  +'<h2>O fichário (versão 2.0)</h2>'
+  +'<p>No computador, o grimório é um fichário de couro: o menu fica no couro, a lista de páginas num bolso e a página num bloco de notas. Ao abrir, a capa da campanha gira e aparece a <b>folha de rosto</b>, com a última sessão, as pendências e as páginas marcadas; tocar no nome do grimório, no alto do menu, volta para ela.</p>'
+  +'<p>Cada campanha tem a sua capa: na engrenagem ao lado do nome da campanha, <b>Capa da campanha</b> escolhe o couro e o emblema. No celular, a capa aparece um instante ao abrir.</p>'
+  +'<p>O <b>lápis</b>, na barra do texto, marca um trecho como suspeita; com o cursor num trecho a lápis, o mesmo botão apaga o lápis quando a teoria se confirma.</p>'
+  +'<p>No computador e no tablet, a primeira imagem de um NPC ou local vira o <b>retrato</b> oval ao lado do título (tocar nele deixa remover); o status vira um <b>selo de cera</b>; a página marcada com a estrela ganha uma <b>fita</b>; e, nas sessões, a hora de cada anotação da mesa fica na margem.</p>'
+  +'<p>Prefere o visual da versão 1.1? No computador, na engrenagem ao lado do nome da campanha, <b>Visual clássico (1.1)</b> troca o fichário pelo visual anterior na hora, sem perder nenhuma função: a capa da campanha aparece um instante ao abrir, o mapa fica aberto na própria página e a folha de rosto continua no nome do grimório. Para voltar, <b>Visual fichário (2.0)</b>, no mesmo lugar. A escolha vale só para o aparelho em que foi feita.</p>'
+  +'<p>No fichário, o mapa fica guardado na página como um rolo: <b>Abrir o mapa</b> desenrola na tela, com os pinos e as rotas, e <b>Enrolar o mapa</b> (ou Esc) guarda de novo. No pé de cada página, <b>anterior</b> e <b>próxima</b> passam pelas páginas do capítulo.</p>'
   +'<p class="versao">Grimório de Aventuras · versão '+VERSAO+'</p>';
 }
 function seed(){
@@ -2597,6 +3139,7 @@ function renderSidebar(){
  // Lixeira (no rodapé da capa): quantas páginas estão lá
  $('#lixeiraBtn').classList.toggle('on',S.view.kind==='lixeira');
  $('#lixeiraConta').textContent=DB.lixeira.length?String(DB.lixeira.length):'';
+ vestirFichario();
 }
 function applyView(v){
  S.view=v;
@@ -2626,7 +3169,8 @@ function switchNotebook(id){
  renderSidebar();renderList();
  closeRefPanel();
  const first=pickDefaultNote();
- if(first)openNote(first.id,{skipAnim:true});else renderPage(null);
+ if(noFichario())mostrarFolhaDeRosto();
+ else if(first)openNote(first.id,{skipAnim:true});else renderPage(null);
 }
 function pickDefaultNote(){
  const all=DB.notes.filter(n=>n.nb===S.nb);
@@ -2728,7 +3272,12 @@ function renderBackupBar(){
   +'<button class="btn backup-exp" id="backupExportBtn">Exportar</button>'
   +'<button class="backup-x" id="backupDismiss" title="Lembrar em 7 dias">×</button>';
 }
+// a lista de páginas; no PC e no tablet, os NPCs e locais com imagem ganham a miniatura do retrato
 function renderList(){
+ desenharLista();
+ miniaturasDaLista();
+}
+function desenharLista(){
  const v=S.view;
  const title=$('#listTitle'),sub=$('#listSub'),act=$('#listActions'),host=$('#noteList');
  act.innerHTML='';sub.textContent='';
@@ -3650,6 +4199,11 @@ function limparDadosRecebidos(d){
   if(typeof x.name!=='string')x.name='Sem nome';
   numeros(x);
  });
+ d.notebooks.forEach(nb=>{
+  if(!('capa' in nb))return;
+  const c=nb.capa;
+  if(c&&typeof c==='object'&&conhece(COUROS,c.couro)&&conhece(EMBLEMAS,c.emblema))nb.capa={couro:c.couro,emblema:c.emblema};else delete nb.capa;
+ });
  d.categories.forEach(c=>{
   if(!idOk(c.nb))c.nb='';
   if(!TYPE_META[c.ntype])c.ntype='text';
@@ -4149,16 +4703,21 @@ function bindGlobal(){
    switchNotebook(nb.id);
    return;
   }
-  switchNotebook(v);
+  trocarDeCampanha(v);
  });
  $('#nbGear').addEventListener('click',async e=>{
   const btn=e.currentTarget;
-  const r=await popover(btn,[
+  const itens=[
    {id:'ren',ic:'pen',label:'Renomear campanha'},
+   {id:'capa',ic:'book',label:'Capa da campanha'},
    {id:'new',ic:'plus',label:'Nova campanha'},
-   '-',
-   {id:'del',ic:'trash',label:'Excluir campanha',danger:true},
-  ],{align:'start'});
+   '-'];
+  // o visual do grimório vale para este aparelho, em todas as campanhas (só aparece onde cabe o fichário)
+  if(cabeFichario())itens.push({id:'visual',ic:'palette',label:visualClassico()?'Visual fichário (2.0)':'Visual clássico (1.1)'},'-');
+  itens.push({id:'del',ic:'trash',label:'Excluir campanha',danger:true});
+  const r=await popover(btn,itens,{align:'start'});
+  if(r==='capa'){escolherCapa();return}
+  if(r==='visual'){trocarVisual();return}
   if(r==='ren'){
    const nb=nbCur();
    const f=await formDlg('Renomear campanha',[{k:'name',label:'Nome',value:nb.name}]);
@@ -4338,6 +4897,7 @@ function bindGlobal(){
    if(modalClose){closeModal();return}
    closePop();
    if(S.refId||S.pinCtx){closeRefPanel();return}
+   if(mapaAberto){enrolarMapa();return}
    if(S.organizar){sairDeOrganizar();return}
    if(S.livro){fecharTabela();return}
    if(document.body.classList.contains('m-side')){document.body.classList.remove('m-side');return}
@@ -4364,6 +4924,7 @@ function bindGlobal(){
  // outra aba gravou: com esta aba à vista, mostra na hora (escondida, ela confere quando voltar)
  addEventListener('storage',e=>{if(e.key==='grimorio_aviso'&&!document.hidden)conferirOutraAba()});
  document.addEventListener('selectionchange',onSelChange);
+ ligarNovidades();
 }
 /* ===================== página ===================== */
 function fieldsHTML(n){
@@ -4422,6 +4983,8 @@ function toolbarHTML(){
   +'<span class="tb-sep"></span>'
   +b('img',icon('image'),'Inserir imagem')
   +b('ref',icon('spark')+'<span class="tb-lbl">Referência</span>','Marcar seleção como referência')
+  +'<span class="tb-sep"></span>'
+  +b('lapis',icon('lapis')+'<span class="tb-lbl">Lápis</span>','Lápis: marca o trecho como suspeita (num trecho a lápis, apaga o lápis)')
   +'</div>';
 }
 function renderHelpPage(){
@@ -4450,6 +5013,7 @@ function renderPage(n){
  S.livro=null;S.tabelaCat=null;   // a página ocupa o lugar da tabela, se ela estava aberta
  closeHashSug();closeRefSug();
  closePop();   // um menu aberto (como o da imagem) era da página anterior
+ const mapaAbertoAqui=guardarMapaNaHora();
  if(!n){
   book.innerHTML='<div class="page page-empty"><div class="empty big">'+icon('quill')+'<p>Escolhe uma página na lista<br>ou cria uma nova.</p></div></div>';
   return;
@@ -4458,7 +5022,7 @@ function renderPage(n){
  const cats=catsOf(S.nb);
  const catOpts=cats.map(x=>'<option value="'+x.id+'"'+(n.cat===x.id?' selected':'')+'>'+esc(x.name)+'</option>').join('')
   +(n.type==='entity'?'<option value=""'+(!n.cat?' selected':'')+'>Compêndio</option>':'');
- book.innerHTML='<div class="page" id="page">'
+ book.innerHTML='<div class="page'+(n.pin?' marcada':'')+'" id="page">'
   +'<div class="spine" aria-hidden="true"><i></i><i></i><i></i></div>'
   +'<div class="page-scroll">'
   +'<header class="p-head">'
@@ -4474,7 +5038,7 @@ function renderPage(n){
   +'<div class="orn" aria-hidden="true"><svg viewBox="0 0 240 12" preserveAspectRatio="none"><path d="M0 6h104"/><path d="M136 6h104"/><path class="d" d="M120 1.2 125 6l-5 4.8L115 6Z"/></svg></div>'
   +'<div class="tags-row" id="tagsRow"></div>'
   +fieldsHTML(n)
-  +(n.type==='map'?mapHTML()+'<div class="map-note-h">Notas do mapa</div>':'')
+  +(n.type==='map'?botaoDoMapa(n)+mapHTML()+'<div class="map-note-h">Notas do mapa</div>':'')
   +toolbarHTML()
   +'<div class="page-body" id="pageBody" contenteditable="true" spellcheck="false">'+(n.html||'<p><br></p>')+'</div>'
   +'<div id="blFoot"></div>'
@@ -4484,6 +5048,9 @@ function renderPage(n){
  renderTags(n);
  renderBacklinksFoot(n);
  if(n.type==='map')mountMap(n);
+ enfeitarPagina(n);
+ // o mapa aberto na tela continua aberto quando a mesma página é desenhada de novo (ao trocar o fundo, por exemplo)
+ if(mapaAbertoAqui===n.id)abrirMapa(true);
 }
 let _lsT=null;
 function refreshListSoft(){clearTimeout(_lsT);_lsT=setTimeout(()=>{renderList();markActive()},380)}
@@ -4538,6 +5105,8 @@ function bindPage(n){
   n.pin=!n.pin;
   n.ua=Date.now();   // marcar ou desmarcar conta como edição (vale ao juntar backups)
   b.classList.toggle('on',n.pin);
+  $('#page').classList.toggle('marcada',n.pin);
+  if(n.pin)soltarFita();
   scheduleSave();renderList();markActive();
  });
  $('#pgMore').addEventListener('click',async e=>{
@@ -4579,6 +5148,7 @@ function bindPage(n){
    persistNote(n);
    if(el.dataset.f==='status'||el.dataset.f==='statusn'){
     el.className='st-sel '+(STATUS_CLS[el.value]||'');
+    selarPagina(n,true);
    }
    if(el.tagName==='SELECT'){
     const btn=el.parentElement.querySelector('.fld-filt');
@@ -4699,6 +5269,7 @@ function bindPage(n){
    else if(act==='check')insertChecklist();
    else if(act==='img')$('#fileImg').click();
    else if(act==='ref')markReference();
+   else if(act==='lapis')usarLapis();
   });
   $('#hSel').addEventListener('change',e=>cmdExec('formatBlock',e.target.value));
  }
@@ -5792,9 +6363,748 @@ function bindMapStage(n){
  hit.addEventListener('pointerup',finish);
  hit.addEventListener('pointercancel',finish);
 }
+/* ===================== 2.0: o fichário e as novidades ===================== */
+// No PC (tela a partir de 1280 px) o grimório é um fichário de couro: a capa abre ao entrar, o menu fica
+// no couro, a lista num bolso e a página num bloco de notas com argolas. No tablet entram as novidades da
+// página (folha de rosto, retrato, selos, fita, anterior e próxima). No celular, só o lápis e a capa da campanha.
+// No PC também dá para escolher o visual clássico (o da 1.1): sai o fichário e ficam as novidades, como no tablet.
+const cabeFichario=()=>matchMedia('(min-width:1280px)').matches;
+const visualClassico=()=>document.documentElement.classList.contains('classico');
+const noFichario=()=>cabeFichario()&&!visualClassico();
+// sem o fichário na tela (celular ou visual clássico), a capa da campanha aparece um instante, cobrindo a tela
+const capaRapida=()=>isMobile()||visualClassico();
+// "calmo": a pessoa pediu ao sistema para reduzir movimento; aí nada anima
+const calmo=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tempo=t=>calmo()?0:t;
+const comAnimacao=()=>noFichario()&&!calmo();
+// a campanha aberta (antes de as notas carregarem ainda não há nenhuma)
+const campanhaAberta=()=>DB&&DB.notebooks?nbCur():null;
+
+// ---------- a capa de cada campanha: a cor do couro e o emblema ----------
+const COUROS={marrom:'Marrom',vinho:'Vinho',verde:'Verde-musgo',azul:'Azul-noite',negro:'Negro'};
+const EMBLEMAS={torre:'Torre',coroa:'Coroa',espadas:'Espadas',lua:'Lua',chave:'Chave',escudo:'Escudo'};
+// a capa escolhida na campanha; sem escolha, couro marrom com a torre
+// só valem os couros e emblemas da lista (um nome como "constructor" não pode passar por emblema)
+const conhece=(lista,k)=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(lista,k);
+function capaDa(nb){
+ const c=nb&&nb.capa;
+ return {couro:c&&conhece(COUROS,c.couro)?c.couro:'marrom',emblema:c&&conhece(EMBLEMAS,c.emblema)?c.emblema:'torre'};
+}
+// troca as classes de couro e de emblema de um elemento (o CSS desenha cada um)
+function vestir(el,c){
+ Object.keys(COUROS).forEach(x=>el.classList.remove('couro-'+x));
+ Object.keys(EMBLEMAS).forEach(x=>el.classList.remove('emb-'+x));
+ el.classList.add('couro-'+c.couro,'emb-'+c.emblema);
+}
+// o fichário veste a capa da campanha aberta; ela fica anotada para a capa da próxima abertura aparecer certa
+function vestirFichario(){
+ const nb=campanhaAberta();if(!nb)return;
+ const c=capaDa(nb);
+ vestir($('.app'),c);
+ try{localStorage.setItem('grimorio_capa',JSON.stringify({couro:c.couro,emblema:c.emblema,nome:nb.name}))}catch(e){}
+}
+function capaGuardada(){
+ try{
+  const c=JSON.parse(localStorage.getItem('grimorio_capa')||'null');
+  if(c&&conhece(COUROS,c.couro)&&conhece(EMBLEMAS,c.emblema))return c;
+ }catch(e){}
+ return {couro:'marrom',emblema:'torre',nome:''};
+}
+// janela para escolher a capa (aberta pela engrenagem da campanha)
+function escolherCapa(){
+ const nb=nbCur();if(!nb)return;
+ const escolha=capaDa(nb);
+ const m=openModal('<div class="m-orn">✦</div><h3 class="m-title">Capa da campanha</h3><p class="m-msg">'+esc(nb.name)+'</p>'
+  +'<div class="capa-dlg">'
+  +'<div class="capa-amostra"><span class="emblema"></span><b>Grimório<br>de Aventuras</b><i>'+esc(nb.name)+'</i></div>'
+  +'<div class="capa-opcoes"><h4>Couro</h4><div class="capa-couros">'
+  +Object.keys(COUROS).map(c=>'<button type="button" class="capa-couro couro-'+c+'" data-couro="'+c+'"><span></span>'+COUROS[c]+'</button>').join('')
+  +'</div><h4>Emblema</h4><div class="capa-emblemas">'
+  +Object.keys(EMBLEMAS).map(e=>'<button type="button" class="capa-emb emb-'+e+'" data-emb="'+e+'"><span></span>'+EMBLEMAS[e]+'</button>').join('')
+  +'</div></div></div>'
+  +'<div class="m-actions"><button class="btn" type="button" data-r="0">Cancelar</button><button class="btn btn-wax" type="button" data-r="1">Usar esta capa</button></div>');
+ m.el.classList.add('m-capa');
+ const amostra=m.el.querySelector('.capa-amostra');
+ const mostrar=()=>{
+  vestir(amostra,escolha);
+  m.el.querySelectorAll('[data-couro]').forEach(b=>b.classList.toggle('on',b.dataset.couro===escolha.couro));
+  m.el.querySelectorAll('[data-emb]').forEach(b=>b.classList.toggle('on',b.dataset.emb===escolha.emblema));
+ };
+ mostrar();
+ m.el.addEventListener('click',e=>{
+  const c=e.target.closest('[data-couro]'),em=e.target.closest('[data-emb]'),r=e.target.closest('[data-r]');
+  if(c){escolha.couro=c.dataset.couro;mostrar();return}
+  if(em){escolha.emblema=em.dataset.emb;mostrar();return}
+  if(r){m.close();if(r.dataset.r==='1')trocarCapa(escolha)}
+ });
+}
+// guarda a capa nova; no PC o fichário fecha, o couro e o emblema mudam e ele abre de novo
+async function trocarCapa(escolha){
+ const nb=nbCur();if(!nb)return;
+ const antes=capaDa(nb);
+ if(antes.couro===escolha.couro&&antes.emblema===escolha.emblema)return;
+ const guardar=()=>{nb.capa={couro:escolha.couro,emblema:escolha.emblema};nb.ua=Date.now();scheduleSave();vestirFichario();capaNoCelular()};
+ if(!comAnimacao()||ocupadoComCapa){
+  guardar();
+  // no visual clássico, a capa nova aparece um instante
+  if(visualClassico()){mostrarCapaNoCelular();setTimeout(esconderCapaNoCelular,1100)}
+  return;
+ }
+ ocupadoComCapa=true;
+ const app=$('.app');
+ try{
+  const velha=fazerCapa(nb);
+  encherDentro(velha);
+  velha.style.transform='perspective(3200px) rotateY(-180deg)';
+  app.classList.add('fechado');
+  await girar(velha,-180,0,1300);
+  guardar();
+  const nova=fazerCapa(nb);
+  encherDentro(nova);
+  await nova.animate([{opacity:0},{opacity:1}],{duration:800,easing:'ease-in-out'}).finished;
+  velha.remove();
+  await abrirCapa(nova);
+ }finally{terminarCapa()}
+}
+
+// ---------- a capa que abre e fecha o fichário (só no PC) ----------
+let ocupadoComCapa=false;
+// a capa fica sobre a metade da direita (o bloco de notas) e gira na lombada, que é o meio do fichário
+function fazerCapa(nb){
+ const app=$('.app'),a=app.getBoundingClientRect(),p=$('.page-pane').getBoundingClientRect();
+ const capa=document.createElement('div');
+ capa.className='capa-livro';
+ capa.style.left=(p.left-a.left)+'px';
+ capa.style.width=(a.right-p.left)+'px';
+ capa.innerHTML='<div class="face fora"><span class="grossura"></span><span class="emblema"></span><b>Grimório<br>de Aventuras</b><i></i><span class="luz"></span></div>'
+  +'<div class="face dentro"><span class="luz"></span></div>'
+  // as bordas mostram a grossura do couro quando a capa está de lado
+  +'<div class="face borda borda-lado"></div><div class="face borda borda-cima"></div><div class="face borda borda-baixo"></div>';
+ const guardada=capaGuardada();
+ vestirCapa(capa,nb?capaDa(nb):guardada,nb?nb.name:guardada.nome);
+ app.appendChild(capa);
+ return capa;
+}
+function vestirCapa(capa,c,nome){
+ vestir(capa,c);
+ capa.querySelector('.fora i').textContent=nome||'';
+}
+// por dentro, a capa leva uma cópia da página da esquerda (o menu e o bolso com a lista)
+function encherDentro(capa){
+ const dentro=capa.querySelector('.dentro'),luz=dentro.querySelector('.luz');
+ const base=$('.app').getBoundingClientRect();
+ const tudo=document.createElement('div');
+ tudo.className='dentro-tudo';
+ dentro.insertBefore(tudo,luz);
+ [$('#sidebar'),$('.list-pane'),$('.app>.bolso')].forEach(orig=>{
+  if(!orig)return;
+  const r=orig.getBoundingClientRect();
+  const c=orig.cloneNode(true);
+  c.classList.add('copia');
+  c.removeAttribute('id');
+  c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));
+  c.style.cssText='position:absolute;margin:0;visibility:visible;left:'+(r.left-base.left)+'px;top:'+(r.top-base.top)+'px;width:'+r.width+'px;height:'+r.height+'px';
+  tudo.appendChild(c);
+  // a cópia mostra a mesma campanha escolhida e o mesmo trecho das listas
+  const so=orig.querySelector('select'),sc=c.querySelector('select');
+  if(so&&sc)sc.selectedIndex=so.selectedIndex;
+  const ro=orig.querySelectorAll('.note-list,.cat-list'),rc=c.querySelectorAll('.note-list,.cat-list');
+  rc.forEach((x,i)=>{if(ro[i])x.scrollTop=ro[i].scrollTop});
+ });
+}
+// gira a capa de um ângulo a outro; de lado ela escurece e mostra a grossura do couro
+function girar(capa,de,para,dura){
+ const t=a=>'perspective(3200px) rotateY('+a+'deg)';
+ const op={duration:dura,easing:'cubic-bezier(.55,.05,.35,1)',fill:'forwards'};
+ const [luzFora,luzDentro]=capa.querySelectorAll('.luz');
+ const abrindo=para<de;
+ // fechada, a capa mostra a grossura embaixo; ao girar, essa sombra some e quem aparece é a borda de verdade
+ capa.querySelector('.grossura').animate(abrindo?[{opacity:1},{opacity:0,offset:.22},{opacity:0}]
+  :[{opacity:0},{opacity:0,offset:.78},{opacity:1}],op);
+ luzFora.animate(abrindo?[{opacity:0},{opacity:.55,offset:.5},{opacity:.55}]:[{opacity:.55},{opacity:.55,offset:.5},{opacity:0}],op);
+ luzDentro.animate(abrindo?[{opacity:.55},{opacity:.55,offset:.5},{opacity:0}]:[{opacity:0},{opacity:.55,offset:.5},{opacity:.55}],op);
+ return capa.animate([{transform:t(de)},{transform:t(para)}],op).finished;
+}
+function abrirCapa(capa){
+ return girar(capa,0,-180,1500).then(()=>{$('.app').classList.remove('fechado');capa.remove()});
+}
+// no fim de cada animação de capa (mesmo se algo der errado), o fichário fica aberto e sem capas soltas
+function terminarCapa(){
+ ocupadoComCapa=false;
+ $('.app').classList.remove('fechado','trocando');
+ $$('.app>.capa-livro').forEach(c=>c.remove());
+}
+// ao entrar: no PC o fichário aparece fechado na mesa e abre quando as notas carregam
+let capaDaEntrada=null;
+function prepararEntrada(){
+ if(comAnimacao()){ocupadoComCapa=true;capaDaEntrada=fazerCapa(null)}
+ else $('.app').classList.remove('fechado');
+ if(capaRapida())mostrarCapaNoCelular();
+}
+function abrirNaEntrada(){
+ vestirFichario();
+ capaNoCelular();
+ if(capaRapida())setTimeout(esconderCapaNoCelular,900);
+ if(noFichario())mostrarFolhaDeRosto();
+ const capa=capaDaEntrada;
+ capaDaEntrada=null;
+ if(!capa){terminarCapa();return}
+ const nb=nbCur();
+ vestirCapa(capa,capaDa(nb),nb?nb.name:'');
+ setTimeout(()=>{encherDentro(capa);abrirCapa(capa).finally(terminarCapa)},300);
+}
+// trocar de campanha no PC: o fichário fecha, sai da mesa, e o da outra campanha entra e abre
+async function trocarDeCampanha(id){
+ if(id===S.nb)return;
+ // no celular e no visual clássico, a capa da outra campanha aparece um instante
+ if(capaRapida()){switchNotebook(id);mostrarCapaNoCelular();setTimeout(esconderCapaNoCelular,1100);return}
+ if(!comAnimacao()||ocupadoComCapa){switchNotebook(id);return}
+ ocupadoComCapa=true;
+ const app=$('.app');
+ try{
+  const velha=fazerCapa(nbCur());
+  encherDentro(velha);
+  velha.style.transform='perspective(3200px) rotateY(-180deg)';
+  app.classList.add('fechado');
+  await girar(velha,-180,0,1300);
+  switchNotebook(id);
+  app.classList.add('trocando');
+  await velha.animate([{transform:'perspective(3200px) translateY(0) scale(1)',opacity:1},
+   {transform:'perspective(3200px) translateY(80px) scale(.96)',opacity:0}],{duration:380,easing:'ease-in',fill:'forwards'}).finished;
+  velha.remove();
+  const nova=fazerCapa(nbCur());
+  encherDentro(nova);
+  await nova.animate([{transform:'perspective(3200px) translateY(-80px) scale(.96)',opacity:0},
+   {transform:'perspective(3200px) translateY(0) scale(1)',opacity:1}],{duration:420,easing:'ease-out'}).finished;
+  app.classList.remove('trocando');
+  await abrirCapa(nova);
+ }finally{terminarCapa()}
+}
+
+// ---------- no celular: a capa da campanha aparece um instante ao abrir ----------
+// a capa do celular usa o couro e o emblema da campanha; some sozinha (ou com um toque)
+function capaNoCelular(){
+ const el=$('#capaCelular');if(!el)return;
+ const nb=campanhaAberta();
+ vestir(el,nb?capaDa(nb):capaGuardada());
+ el.querySelector('i').textContent=nb?nb.name:capaGuardada().nome;
+}
+function mostrarCapaNoCelular(){
+ const el=$('#capaCelular');if(!el)return;
+ capaNoCelular();
+ el.hidden=false;
+ el.addEventListener('click',()=>esconderCapaNoCelular(),{once:true});
+}
+function esconderCapaNoCelular(){
+ const el=$('#capaCelular');
+ if(!el||el.hidden||el.classList.contains('saindo'))return;
+ if(calmo()){el.hidden=true;return}
+ el.classList.add('saindo');
+ setTimeout(()=>{el.hidden=true;el.classList.remove('saindo')},450);
+}
+
+// ---------- o visual: fichário (2.0) ou clássico (o visual da 1.1, com as mesmas funções) ----------
+// a escolha vale só para este aparelho e fica guardada no navegador
+let trocandoVisual=false;
+function aplicarVisual(classico){
+ $('#estilo-fichario').disabled=classico;
+ document.documentElement.classList.toggle('classico',classico);
+ // o título, o mapa e as listas medem de novo o espaço que têm
+ dispatchEvent(new Event('resize'));
+}
+async function trocarVisual(){
+ if(ocupadoComCapa||trocandoVisual)return;
+ const classico=!visualClassico();
+ try{localStorage.setItem('grimorio_visual',classico?'classico':'fichario')}catch(e){}
+ guardarMapaNaHora();
+ trocandoVisual=true;
+ try{
+  if(classico){
+   // a capa da campanha cobre a tela, o visual troca por baixo dela e a capa sai, como no celular
+   mostrarCapaNoCelular();
+   await $('#capaCelular').animate([{opacity:0},{opacity:1}],{duration:tempo(250),easing:'ease-out'}).finished;
+   aplicarVisual(true);
+   setTimeout(esconderCapaNoCelular,tempo(500));
+  }else{
+   $('#capaCelular').hidden=true;
+   aplicarVisual(false);
+   // o fichário aparece fechado na mesa e a capa abre, como ao entrar
+   if(comAnimacao()){
+    ocupadoComCapa=true;
+    $('.app').classList.add('fechado');
+    const capa=fazerCapa(nbCur());
+    setTimeout(()=>{encherDentro(capa);abrirCapa(capa).finally(terminarCapa)},300);
+   }
+  }
+ }finally{trocandoVisual=false}
+}
+
+// ---------- a folha de rosto: a abertura da campanha, com o resumo da mesa ----------
+// o começo do que foi escrito na sessão, sem os títulos das seções e sem os horários
+function trechoDe(n){
+ const t=document.createElement('template');
+ t.innerHTML=n.html||'';
+ t.content.querySelectorAll('h1,h2,h3,h4,.nh').forEach(x=>x.remove());
+ const texto=[...t.content.querySelectorAll('p,li')].map(x=>x.textContent.trim()).filter(Boolean).join(' · ');
+ return texto.length>150?texto.slice(0,150).replace(/\s+\S*$/,'')+'…':texto;
+}
+function mostrarFolhaDeRosto(){
+ if(isMobile())return;
+ const nb=nbCur();if(!nb)return;
+ guardarMapaNaHora();
+ S.livro=null;S.tabelaCat=null;
+ closeHashSug();closeRefSug();closePop();
+ S.noteId=null;markActive();
+ const ultima=sessaoMaisRecente();
+ const itens=[];
+ pendenciasDaCampanha().forEach(g=>g.itens.forEach(it=>itens.push({nota:g.nota,texto:it.texto})));
+ const marcadas=DB.notes.filter(n=>n.nb===S.nb&&n.pin).sort((a,b)=>b.ua-a.ua);
+ const caps=catsOf(S.nb).map(c=>({c,n:notesInCat(c.id).length})).filter(x=>x.n);
+ const bloco=(titulo,corpo)=>'<section class="fr-bloco"><h3>'+titulo+'</h3>'+corpo+'</section>';
+ const trecho=ultima?trechoDe(ultima):'';
+ $('#book').innerHTML='<div class="page folha-rosto" id="page"><div class="spine" aria-hidden="true"><i></i><i></i><i></i></div>'
+  +'<div class="page-scroll"><div class="fr-moldura">'
+  +'<span class="fr-emblema" aria-hidden="true"></span>'
+  +'<div class="fr-sobre">Grimório de Aventuras</div>'
+  +'<h1 class="fr-nome">'+esc(nb.name)+'</h1>'+ORNAMENTO
+  +'<div class="fr-sub">diário de campanha · desde '+fmtDate(nb.ca||Date.now())+'</div>'
+  +'<div class="fr-resumo">'
+  +bloco('Última sessão',ultima
+    ?'<button class="fr-abre fr-sessao" type="button" data-id="'+ultima.id+'"><b>'+esc(ultima.title)+'</b>'
+     +(ultima.fields.data?'<span>'+esc(ultima.fields.data)+'</span>':'')+'</button>'
+     +(trecho?'<p class="fr-trecho">'+esc(trecho)+'</p>':'')
+    :'<p class="fr-nada">Nenhuma sessão ainda.</p>')
+  +bloco('Pendências abertas'+(itens.length?' <span class="fr-conta">'+itens.length+'</span>':''),itens.length
+    ?'<ul class="fr-lista">'+itens.slice(0,3).map(it=>'<li><button class="fr-abre" type="button" data-id="'+it.nota.id+'">'
+      +'<span class="fr-caixa"></span>'+esc(it.texto)+'<i>'+esc(it.nota.title)+'</i></button></li>').join('')+'</ul>'
+     +(itens.length>3?'<button class="fr-todas" type="button">ver todas</button>':'')
+    :'<p class="fr-nada">Nada pendente.</p>')
+  +bloco('Páginas marcadas',marcadas.length
+    ?'<div class="fr-marcadas">'+marcadas.map(n=>'<button class="fr-abre fr-chip" type="button" data-id="'+n.id+'">'+icon('star')+esc(n.title)+'</button>').join('')+'</div>'
+    :'<p class="fr-nada">Nenhuma página marcada.</p>')
+  +'</div>'
+  // cada capítulo fica junto do seu número (a linha só quebra entre um capítulo e outro)
+  +(caps.length?'<div class="fr-capitulos">'+caps.map(x=>'<span class="fr-cap">'+esc(x.c.name)+' <b>'+x.n+'</b></span>').join('<span class="fr-sep">·</span>')+'</div>':'')
+  +'</div></div></div>';
+}
+
+// ---------- a página: retrato, selo de cera e anterior/próxima (no PC e no tablet) ----------
+const statusDe=n=>n.type==='mission'?(n.fields.status||''):(n.type==='npc'?(n.fields.statusn||''):'');
+// a cabeça da página junta o retrato, o título e o selo (é criada só quando a página tem um dos dois)
+function cabecaDaPagina(){
+ let cab=$('#book .cabeca');
+ if(cab)return cab;
+ const titulo=$('#pageTitle');
+ if(!titulo)return null;
+ cab=document.createElement('div');
+ cab.className='cabeca';
+ const orn=titulo.nextElementSibling&&titulo.nextElementSibling.classList.contains('orn')?titulo.nextElementSibling:null;
+ titulo.before(cab);
+ cab.append(titulo);
+ if(orn)cab.append(orn);
+ return cab;
+}
+// o status vira um selo de cera ao lado do título; ao mudar o status, o selo novo é carimbado
+function selarPagina(n,carimbar){
+ if(isMobile())return;
+ const st=statusDe(n);
+ let selo=$('#book .selo-titulo');
+ if(!st){if(selo){selo.remove();arrumarCabeca()}return}
+ const cab=cabecaDaPagina();
+ if(!cab)return;
+ if(!selo){selo=document.createElement('span');selo.className='selo-titulo';cab.append(selo);arrumarCabeca()}
+ selo.dataset.st=st;
+ selo.title=st;
+ if(carimbar&&!calmo()){selo.classList.remove('batendo');void selo.offsetWidth;selo.classList.add('batendo')}
+}
+// a primeira imagem de um NPC ou local vira o retrato, numa moldura oval ao lado do título e na lista
+const TIPOS_RETRATO=['npc','location'];
+const primeiraImagem=n=>{const m=/<img\b[^>]*data-img="([^"]+)"/.exec(n.html||'');return m?m[1]:null};
+function comImagem(id,fazer){
+ const u=Imagens.enderecos.get(id);
+ if(u){fazer(u);return}
+ Imagens.endereco(id).then(x=>{if(x)fazer(x)}).catch(()=>{});
+}
+// a imagem que virou retrato não aparece de novo no texto da página
+const estiloDosRetratos=document.createElement('style');
+document.head.appendChild(estiloDosRetratos);
+const imagensDeRetrato=new Set();
+function retratoNaPagina(n){
+ const id=TIPOS_RETRATO.includes(n.type)?primeiraImagem(n):null;
+ if(!id)return;
+ if(!imagensDeRetrato.has(id)){
+  imagensDeRetrato.add(id);
+  estiloDosRetratos.textContent=[...imagensDeRetrato].map(x=>'.com-retrato .page-body img[data-img="'+x+'"]').join(',')+'{display:none}';
+ }
+ $('#page').classList.add('com-retrato');
+ const cab=cabecaDaPagina();
+ if(!cab)return;
+ const r=document.createElement('button');
+ r.type='button';
+ r.className='retrato';
+ r.dataset.img=id;
+ r.title='Retrato (a primeira imagem da página)';
+ cab.prepend(r);
+ comImagem(id,u=>{r.style.backgroundImage='url("'+u+'")'});
+}
+// tocar no retrato: dá para tirar a imagem (ela fica escondida no texto, então o menu da imagem vem para cá)
+function menuDoRetrato(r){
+ const n=noteById(S.noteId);if(!n)return;
+ popover(r,[{id:'del',ic:'trash',label:'Remover retrato',danger:true}]).then(escolha=>{
+  if(escolha!=='del'||S.noteId!==n.id)return;
+  const img=$('#pageBody img[data-img="'+r.dataset.img+'"]');
+  if(img)img.remove();
+  n.html=$('#pageBody').innerHTML;persistNote(n);
+  renderPage(n);
+ });
+}
+function miniaturasDaLista(){
+ if(isMobile())return;
+ $$('#noteList .ni').forEach(el=>{
+  const n=noteById(el.dataset.id);
+  if(!n||!TIPOS_RETRATO.includes(n.type))return;
+  const id=primeiraImagem(n);
+  const ic=el.querySelector('.ni-ic');
+  if(!id||!ic||ic.querySelector('.ni-ck,.ni-retrato'))return;
+  ic.innerHTML='<span class="ni-retrato"></span>';
+  comImagem(id,u=>{const s=ic.querySelector('.ni-retrato');if(s)s.style.backgroundImage='url("'+u+'")'});
+ });
+}
+// no pé da página: "‹ anterior · NPCs, 1 de 2 · próxima ›", na ordem da lista do capítulo
+function navegacaoDoCapitulo(n){
+ const c=n.cat?catById(n.cat):null;
+ const rolar=$('#book .page-scroll');
+ if(!c||!rolar)return;
+ const lista=(c.ntype==='session'?sortSessions:sortNotes)(DB.notes.filter(x=>x.nb===S.nb&&x.cat===n.cat));
+ const i=lista.findIndex(x=>x.id===n.id);
+ if(i<0)return;
+ const ant=lista[i-1],prox=lista[i+1];
+ rolar.insertAdjacentHTML('beforeend','<nav class="pe-pagina" aria-label="Páginas do capítulo">'
+  +'<button class="pp-ant" type="button"'+(ant?' data-id="'+ant.id+'" title="'+esc(ant.title)+'"':' disabled')+'>‹ anterior</button>'
+  +'<span class="pp-onde">'+esc(c.name)+', '+(i+1)+' de '+lista.length+'</span>'
+  +'<button class="pp-prox" type="button"'+(prox?' data-id="'+prox.id+'" title="'+esc(prox.title)+'"':' disabled')+'>próxima ›</button></nav>');
+}
+function enfeitarPagina(n){
+ if(isMobile())return;
+ retratoNaPagina(n);
+ selarPagina(n,false);
+ navegacaoDoCapitulo(n);
+ arrumarCabeca();
+}
+// a cabeça avisa se tem retrato e selo (no fichário, os dois lados ficam da mesma largura, com o título no meio)
+function arrumarCabeca(){
+ const cab=$('#book .cabeca');
+ if(cab){
+  cab.classList.toggle('tem-retrato',!!cab.querySelector('.retrato'));
+  cab.classList.toggle('tem-selo',!!cab.querySelector('.selo-titulo'));
+ }
+ ajustarTitulo();
+}
+// título comprido: a letra diminui (até 60%) para caber na linha; se nem assim couber, o título inteiro aparece ao parar o mouse
+function ajustarTitulo(){
+ const t=$('#pageTitle');
+ if(!t)return;
+ t.style.fontSize='';
+ t.removeAttribute('title');
+ if(isMobile())return;
+ const normal=parseFloat(getComputedStyle(t).fontSize);
+ let tam=normal;
+ while(t.scrollWidth>t.clientWidth+1&&tam>normal*.6){tam=Math.max(normal*.6,tam-1);t.style.fontSize=tam+'px'}
+ if(t.scrollWidth>t.clientWidth+1)t.title=t.value;
+}
+// a fita de marcador cai na página quando ela ganha a estrela
+function soltarFita(){
+ const pag=$('#page');
+ if(!pag||calmo())return;
+ pag.classList.remove('fita-nova');void pag.offsetWidth;pag.classList.add('fita-nova');
+ setTimeout(()=>pag.classList.remove('fita-nova'),800);
+}
+
+// ---------- o lápis: marca um trecho como suspeita; num trecho a lápis, o mesmo botão apaga ----------
+function usarLapis(){
+ const ed=$('#pageBody');if(!ed)return;
+ const s=getSelection();
+ if(!s.rangeCount||!ed.contains(s.anchorNode))return;
+ const n=noteById(S.noteId);if(!n)return;
+ // grava na hora, na página onde o lápis foi usado (mesmo que outra página seja aberta durante a animação);
+ // as classes que só servem para a animação não vão para as notas
+ const gravar=()=>{
+  const copia=ed.cloneNode(true);
+  copia.querySelectorAll('.lapis-sai').forEach(x=>x.replaceWith(...x.childNodes));
+  copia.querySelectorAll('.lapis-novo').forEach(x=>x.classList.remove('lapis-novo'));
+  n.html=copia.innerHTML;persistNote(n,{skipTagScan:true});
+ };
+ const no=s.anchorNode.nodeType===1?s.anchorNode:s.anchorNode.parentElement;
+ const marcado=no&&no.closest('#pageBody .lapis');
+ if(marcado){
+  // a teoria se confirmou: o traço some e o texto volta a ser tinta
+  s.removeAllRanges();
+  marcado.classList.add('lapis-sai');
+  gravar();
+  setTimeout(()=>{if(marcado.isConnected)marcado.replaceWith(...marcado.childNodes)},tempo(560));
+  return;
+ }
+ if(s.isCollapsed){toast('Escolha o trecho que vai a lápis');return}
+ const trecho=document.createElement('span');
+ trecho.className='lapis lapis-novo';
+ try{s.getRangeAt(0).surroundContents(trecho)}
+ catch(erro){toast('O lápis marca um trecho dentro de um mesmo parágrafo');return}
+ s.removeAllRanges();
+ gravar();
+ setTimeout(()=>trecho.classList.remove('lapis-novo'),tempo(900));
+}
+
+// ---------- o mapa em rolo de papel (só no PC) ----------
+// na página fica o rolo amarrado; ao abrir, o rolo sai da página, o barbante solta e o papel desenrola na tela
+let mapaAberto=null;
+const VOLTA=1.35;   // enrolar é um pouco mais rápido que desenrolar
+function botaoDoMapa(n){
+ return '<button class="abrir-mapa" type="button"><span class="rolo-icone" aria-hidden="true"></span>'
+  +'<span><b>Abrir o mapa</b><i>'+esc(n.title)+'</i></span></button>';
+}
+// onde está o rolo desenhado no botão da página (o rolo grande sai dali e volta para lá)
+function roloDaPagina(){
+ const ic=$('#book .abrir-mapa .rolo-icone');
+ if(!ic)return null;
+ const r=ic.getBoundingClientRect();
+ if(!r.width||r.bottom<0||r.top>innerHeight)return null;
+ // o desenho tem 260 × 100, e o corpo do rolo (sem as pontas de madeira) vai de x=40 a 220 e de y=26 a 70
+ const s=Math.min(r.width/260,r.height/100);
+ const x=r.left+(r.width-260*s)/2,y=r.top+(r.height-100*s)/2;
+ return {left:x+40*s,top:y+26*s,width:180*s,height:44*s};
+}
+// o papel aberto fica do maior tamanho em que o mapa cabe inteiro na tela
+function medirMapaAberto(m){
+ const perg=m.tela.querySelector('.pergaminho'),folha=m.tela.querySelector('.folha-mapa');
+ const stage=m.wrap.querySelector('.map-stage'),img=m.wrap.querySelector('#mapImg');
+ const comImagem=!!(img&&img.naturalWidth&&img.style.display!=='none');
+ const prop=comImagem?img.naturalHeight/img.naturalWidth:.66;
+ // mede duas vezes: as margens do papel crescem com ele, então a segunda conta já usa as margens do tamanho novo
+ for(let vez=0;vez<2;vez++){
+  const sobraL=folha.offsetWidth-stage.clientWidth;     // margens do papel dos lados
+  const sobraA=folha.offsetHeight-stage.offsetHeight;   // ferramentas, título, dica e margens de cima e de baixo
+  const largura=Math.round(Math.max(300,Math.min(innerWidth*.94-sobraL,(innerHeight-80-sobraA)/prop)));
+  perg.style.width=(largura+sobraL)+'px';
+  // a mesma conta que o mapa faz quando muda de tamanho: assim a altura já está certa antes de a animação começar
+  stage.style.height=Math.max(comImagem?220:420,Math.round(stage.clientWidth*prop))+'px';
+ }
+ // quanto o papel anda para a esquerda quando o painel do pino abre (sem sair da tela)
+ const r=perg.getBoundingClientRect(),painel=Math.min(360,innerWidth-28)+14;
+ const desvio=Math.max(Math.min(0,innerWidth-painel-24-r.right),12-r.left);
+ perg.style.setProperty('--desvio',Math.round(desvio)+'px');
+}
+// o rolo parado lá embaixo, na beira do papel aberto
+function pararRolo(m){
+ const folha=m.tela.querySelector('.folha-mapa'),rolo=m.tela.querySelector('.rolo-papel');
+ rolo.style.transform='translate(0px,'+(folha.offsetHeight-12)+'px) scale(1)';
+ rolo.querySelector('.barbante').style.opacity='0';
+}
+// a animação de abrir: o rolo sai da página e sobe, o barbante solta, e o papel desenrola junto com o rolo.
+// Para enrolar, a mesma animação toca de trás para frente.
+function animarMapa(m,enrolar,naHora){
+ const D=naHora?0:tempo(2000);
+ const perg=m.tela.querySelector('.pergaminho'),folha=perg.querySelector('.folha-mapa');
+ const rolo=perg.querySelector('.rolo-papel'),barbante=rolo.querySelector('.barbante');
+ const corpo=rolo.querySelector('.rolo-corpo'),esq=rolo.querySelector('.rolo-ponta.esq'),dir=rolo.querySelector('.rolo-ponta.dir');
+ // tira o que ficou parado da última vez, para medir o rolo no lugar de partida
+ rolo.style.transform='';barbante.style.opacity='';
+ const H=folha.offsetHeight,desce=H-12;
+ // o rolo grande começa do tamanho e no lugar do rolo da página (se ele estiver à vista); senão, só aparece.
+ // Ele diminui por igual (assim as pontas de madeira não se deformam) e o corpo de papel encolhe só na largura.
+ const alvo=roloDaPagina(),r=rolo.getBoundingClientRect();
+ const t=getComputedStyle(perg).transform,andando=t&&t!=='none'?new DOMMatrix(t).m41:0;   // o papel pode estar indo para o lado (painel do pino)
+ let inicio='translate(0px,-40px) scale(1)',visivel=0,estreito='scaleX(1)',junta=0;
+ if(alvo){
+  const s=alvo.height/r.height,k=alvo.width/(s*r.width);
+  const dx=alvo.left+alvo.width/2-(r.left-andando+r.width/2),dy=alvo.top+alvo.height/2-(r.top+r.height/2);
+  inicio='translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px) scale('+s.toFixed(4)+')';
+  estreito='scaleX('+k.toFixed(4)+')';
+  junta=r.width*(1-k)/2;   // quanto cada ponta anda para dentro, acompanhando o corpo
+  visivel=1;
+ }
+ const sobe='cubic-bezier(.2,.7,.25,1)',rola='cubic-bezier(.45,.05,.3,1)',op={duration:D,fill:'both'};
+ const parado='translate(0px,0px) scale(1)',embaixo='translate(0px,'+desce+'px) scale(1)';
+ const anims=[
+  // o fundo escurece
+  m.tela.querySelector('.mapa-fundo').animate([{opacity:0},{opacity:1,offset:.2},{opacity:1}],op),
+  // o rolo: sobe da página, espera o barbante soltar, desce desenrolando e assenta
+  rolo.animate([
+   {transform:inicio,opacity:visivel,offset:0,easing:sobe},
+   {transform:parado,opacity:1,offset:.22},
+   {transform:parado,opacity:1,offset:.36,easing:rola},
+   {transform:'translate(0px,'+(desce+8)+'px) scale(1)',opacity:1,offset:.93,easing:'ease-out'},
+   {transform:embaixo,opacity:1,offset:1}
+  ],op),
+  // enquanto sobe, o corpo de papel volta à largura toda e as pontas vão junto com as beiradas dele
+  corpo.animate([{transform:estreito,offset:0,easing:sobe},{transform:'scaleX(1)',offset:.22},{transform:'scaleX(1)',offset:1}],op),
+  // a sombra da curva do papel só aparece quando o papel começa a sair do rolo
+  corpo.querySelector('.curva').animate([{opacity:0,offset:0},{opacity:0,offset:.36,easing:rola},{opacity:1,offset:.5},{opacity:1,offset:1}],op),
+  esq.animate([{transform:'translateX('+junta+'px)',offset:0,easing:sobe},{transform:'none',offset:.22},{transform:'none',offset:1}],op),
+  dir.animate([{transform:'translateX(-'+junta+'px)',offset:0,easing:sobe},{transform:'none',offset:.22},{transform:'none',offset:1}],op),
+  // o barbante solta e cai
+  barbante.animate([
+   {opacity:1,transform:'none',offset:0},
+   {opacity:1,transform:'none',offset:.22,easing:'ease-in'},
+   {opacity:0,transform:'translateY(40px) rotate(12deg)',offset:.36},
+   {opacity:0,transform:'translateY(40px) rotate(12deg)',offset:1}
+  ],op),
+  // a janela do papel desce com o rolo, e o papel dentro dela anda o mesmo tanto para cima (fica parado na tela)
+  perg.querySelector('.revela').animate([
+   {transform:'translateY(-'+H+'px)',offset:0},
+   {transform:'translateY(-'+H+'px)',offset:.36,easing:rola},
+   {transform:'translateY(0px)',offset:.93},
+   {transform:'translateY(0px)',offset:1}
+  ],op),
+  perg.querySelector('.revela-dentro').animate([
+   {transform:'translateY('+H+'px)',offset:0},
+   {transform:'translateY('+H+'px)',offset:.36,easing:rola},
+   {transform:'translateY(0px)',offset:.93},
+   {transform:'translateY(0px)',offset:1}
+  ],op),
+  // a sombra do papel cresce junto
+  perg.querySelector('.sombra-papel').animate([
+   {transform:'scaleY(0)',offset:0},
+   {transform:'scaleY(0)',offset:.36,easing:rola},
+   {transform:'scaleY(1)',offset:.93},
+   {transform:'scaleY(1)',offset:1}
+  ],op)
+ ];
+ if(enrolar){
+  // começa do fim e volta
+  anims.forEach(a=>{a.pause();a.currentTime=D;a.playbackRate=-VOLTA;a.play()});
+ }else{
+  // aberto: o rolo fica parado lá embaixo e as animações saem (o mapa fica livre para mexer)
+  Promise.all(anims.map(a=>a.finished)).then(()=>{
+   if(mapaAberto!==m)return;
+   pararRolo(m);
+   anims.forEach(a=>a.cancel());
+  },()=>{});
+ }
+ return anims;
+}
+// "naHora": abre sem a animação (quando a página do mapa é desenhada de novo com ele aberto)
+function abrirMapa(naHora){
+ const wrap=$('#book .map-wrap');
+ if(!wrap||mapaAberto)return;
+ const n=noteById(S.noteId);
+ const marca=document.createComment('mapa');
+ wrap.before(marca);
+ const tela=document.createElement('div');
+ tela.className='mapa-aberto';
+ tela.setAttribute('role','dialog');
+ tela.setAttribute('aria-label','Mapa: '+(n?n.title:''));
+ tela.innerHTML='<div class="mapa-fundo"></div><div class="pergaminho"><div class="sombra-papel"></div>'
+  +'<div class="revela"><div class="revela-dentro"><div class="folha-mapa"><div class="mapa-topo"><b></b>'
+  +'<button class="btn enrolar-mapa" type="button">Enrolar o mapa <kbd>Esc</kbd></button></div></div></div></div>'
+  +'<div class="rolo-papel"><span class="rolo-corpo"><span class="curva"></span></span><span class="rolo-ponta esq"></span>'
+  +'<span class="rolo-ponta dir"></span><span class="barbante"></span></div></div>';
+ tela.querySelector('.mapa-topo b').textContent=n?n.title:'';
+ document.body.appendChild(tela);
+ tela.querySelector('.folha-mapa').appendChild(wrap);
+ // o painel do pino (e o das referências) abre por cima do mapa, na direita da tela
+ const painel=$('#refPanel'),lugarPainel=document.createComment('painel');
+ painel.before(lugarPainel);
+ tela.appendChild(painel);
+ const m={id:n?n.id:null,tela,wrap,marca,painel,lugarPainel,anims:[]};
+ mapaAberto=m;
+ medirMapaAberto(m);
+ // o rolo desenhado na página some enquanto o mapa está aberto
+ const botao=$('#book .abrir-mapa');
+ if(botao)botao.classList.add('mapa-fora');
+ m.anims=animarMapa(m,false,naHora);
+ // um clique durante a animação pula direto para o mapa aberto
+ tela.addEventListener('pointerdown',()=>{
+  if(mapaAberto===m)m.anims.forEach(a=>{if(a.playState==='running'&&a.playbackRate>0)a.finish()});
+ });
+ // a janela mudou de tamanho (ou a imagem terminou de carregar): o papel e o rolo se ajustam
+ let espera=null;
+ m.aoMudarTamanho=()=>{
+  clearTimeout(espera);
+  espera=setTimeout(()=>{
+   if(mapaAberto!==m)return;
+   medirMapaAberto(m);
+   if(!m.anims.some(a=>a.playState==='running'))pararRolo(m);
+  },150);
+ };
+ addEventListener('resize',m.aoMudarTamanho);
+ const img=wrap.querySelector('#mapImg');
+ if(img)img.addEventListener('load',m.aoMudarTamanho);
+ // se o papel mudar de altura com o mapa já aberto, o rolo continua na beira de baixo
+ m.observa=new ResizeObserver(()=>{if(mapaAberto===m&&!m.anims.some(a=>a.playState==='running'))pararRolo(m)});
+ m.observa.observe(tela.querySelector('.folha-mapa'));
+ tela.querySelector('.enrolar-mapa').focus({preventScroll:true});
+}
+// o mapa volta para a página: o painel e o mapa voltam aos seus lugares
+function devolverMapa(m){
+ removeEventListener('resize',m.aoMudarTamanho);
+ const img=m.wrap.querySelector('#mapImg');
+ if(img)img.removeEventListener('load',m.aoMudarTamanho);
+ if(m.observa)m.observa.disconnect();
+ m.anims.forEach(a=>a.cancel());
+ const focoAqui=m.tela.contains(document.activeElement);
+ if(m.marca.isConnected)m.marca.replaceWith(m.wrap);else m.wrap.remove();
+ if(m.lugarPainel.isConnected)m.lugarPainel.replaceWith(m.painel);
+ m.tela.remove();
+ const botao=$('#book .abrir-mapa');
+ if(botao){botao.classList.remove('mapa-fora');if(focoAqui)botao.focus({preventScroll:true})}
+}
+function enrolarMapa(){
+ if(!mapaAberto)return;
+ const m=mapaAberto;
+ mapaAberto=null;
+ removeEventListener('resize',m.aoMudarTamanho);
+ // se o painel do pino estiver aberto, ele fecha junto
+ if(S.refId||S.pinCtx)closeRefPanel();
+ // ainda desenrolando: a mesma animação volta do ponto em que está; já aberto: monta de novo e toca de trás para frente
+ let anims=m.anims.filter(a=>a.playState==='running');
+ if(anims.length)anims.forEach(a=>a.updatePlaybackRate(-VOLTA));
+ else anims=animarMapa(m,true);
+ m.anims=anims;
+ Promise.all(anims.map(a=>a.finished)).then(()=>devolverMapa(m),()=>{});
+}
+// devolve o mapa aberto para a página antes de ela ser desenhada de novo; diz de qual página ele era
+function guardarMapaNaHora(){
+ if(!mapaAberto)return null;
+ const m=mapaAberto;
+ mapaAberto=null;
+ devolverMapa(m);
+ return m.id;
+}
+
+// ---------- os cliques das novidades ----------
+function ligarNovidades(){
+ document.addEventListener('click',e=>{
+  if(e.target.closest('.abrir-mapa')){abrirMapa();return}
+  if(e.target.closest('.enrolar-mapa')){enrolarMapa();return}
+  const fr=e.target.closest('.folha-rosto .fr-abre');
+  if(fr){openNote(fr.dataset.id);return}
+  if(e.target.closest('.folha-rosto .fr-todas')){setView({kind:'pend'});return}
+  const rt=e.target.closest('#book .retrato');
+  if(rt){menuDoRetrato(rt);return}
+  const pp=e.target.closest('#book .pe-pagina button[data-id]');
+  if(pp){openNote(pp.dataset.id);return}
+  // o nome do grimório, no alto do menu, abre a folha de rosto
+  if(e.target.closest('#sidebar .brand')&&!isMobile()&&!$('#page.folha-rosto'))mostrarFolhaDeRosto();
+ });
+ // o título se ajusta à linha enquanto é digitado, quando a janela muda de tamanho e quando as letras terminam de carregar
+ document.addEventListener('input',e=>{if(e.target.id==='pageTitle')ajustarTitulo()});
+ let espera=0;
+ addEventListener('resize',()=>{clearTimeout(espera);espera=setTimeout(ajustarTitulo,150)});
+ // quando as letras terminam de carregar: o título se ajusta de novo, e a caixa da campanha é medida outra vez
+ // (o navegador não refaz sozinho o tamanho de uma caixa de escolha desenhada antes das letras chegarem)
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{
+  ajustarTitulo();
+  const sel=$('#nbSelect');
+  if(sel){sel.style.display='none';void sel.offsetHeight;sel.style.display=''}
+ });
+ // em tela baixa os botões do rodapé do menu ficam só com o desenho: o nome aparece ao parar o mouse
+ [['helpBtn','Ajuda'],['exportBtn','Exportar (backup)'],['importBtn','Importar']].forEach(([id,nome])=>{const b=$('#'+id);if(b&&!b.title)b.title=nome});
+}
+
 /* ===================== inicialização ===================== */
 (async function(){
  try{
+  prepararEntrada();
   await Store.init();
   const salvo=await Store.load();
   const raw=salvo.dados;
@@ -5819,6 +7129,7 @@ function bindMapStage(n){
   renderSidebar();renderList();
   const open=startNote||pickDefaultNote();
   if(open)openNote(open.id,{skipAnim:true});else renderPage(null);
+  abrirNaEntrada();
   // salva logo quando é a primeira vez ou quando as notas acabaram de ser convertidas para a versão nova
   if(!raw||versaoSalva!==DB.version||imagensMovidas||salvo.antigo||copiaJuntada){_pendente=true;flushSave()}
   pedirArmazenamentoPersistente();
