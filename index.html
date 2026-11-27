@@ -1277,10 +1277,11 @@ img.note-img{
   .p-title{padding:12px 0 6px;text-align:center;font:500 2.3rem/1.15 var(--f-body);letter-spacing:0;color:#2c2013}
   .orn{margin:0 0 16px}
   .orn svg{margin:0 auto}
-  /* o título fica no meio da página: com retrato ou selo, os dois lados da cabeça têm a mesma largura */
+  /* o título fica no meio da página: com retrato ou selo, os dois lados da cabeça têm a mesma largura.
+     O retrato fica no meio do seu lado, um pouco afastado da borda (em tela larga, mais afastado) */
   .cabeca.tem-selo{grid-template-columns:76px minmax(0,1fr) 76px}
-  .cabeca.tem-retrato{grid-template-columns:108px minmax(0,1fr) 108px}
-  .retrato{margin:6px 0 12px}
+  .cabeca.tem-retrato{grid-template-columns:minmax(112px,22%) minmax(0,1fr) minmax(112px,22%)}
+  .retrato{margin:6px 0 12px;justify-self:center}
   .selo-titulo{margin-left:0}
   .tags-row{justify-content:center;margin:0 0 18px}
   .tsug{left:50%;transform:translateX(-50%)}
